@@ -145,14 +145,15 @@ h2{font:600 clamp(40px,6vw,84px)/.95 var(--sans);letter-spacing:-.05em;margin:0;
 @media(max-width:900px){.sk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr);gap:12px}}
 /* contact */
-.contact{padding:clamp(90px,14vw,190px) 0 40px}
+.soc{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+.si{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:500 16px var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s var(--e)}
+.si svg{width:24px;height:24px;fill:currentColor;flex:none}
+.si:hover,.si:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-3px);outline:none}
+@media(max-width:600px){.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.si{justify-content:center;padding:0 14px}}
+.contact{padding:clamp(56px,8vw,120px) 0 40px}
 .say{display:block;font:600 clamp(64px,15vw,240px)/.85 var(--sans);letter-spacing:-.07em;margin:22px 0 40px;transition:color .3s}
 .say:hover,.say:focus-visible{color:var(--acc);outline:none}
 .say sup{font-size:.22em;letter-spacing:0;vertical-align:top;position:relative;top:.4em;margin-left:.1em}
-.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:22px}
-.links a,.links button{font:500 15px var(--sans);color:var(--ink);background:none;border:0;padding:8px 0;text-align:left;cursor:pointer;min-height:44px}
-.links a:hover,.links button:hover{color:var(--acc)}
-.links span{display:block;color:var(--mut);font:500 12px var(--mono)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:60px 0 28px;color:var(--mut)}
 /* case drawer */
 .dr{position:fixed;inset:0;z-index:60;visibility:hidden}
@@ -189,8 +190,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--e),transform 1s var(--e)}
 .rv.on{opacity:1;transform:none}
-@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr) 30px;gap:10px 12px}.row .d{grid-column:1}.row .k{display:none}.row .ar{grid-row:1;grid-column:2}.row .inl{display:block;grid-column:1/-1;aspect-ratio:16/9;margin-top:10px}.peek{display:none}.shead,.about{grid-template-columns:minmax(0,1fr)}.shead p{justify-self:start}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.nav .hide{display:none}.cols{grid-template-columns:minmax(0,1fr)}.pn dl{grid-template-columns:minmax(0,1fr);gap:6px}.pn dd{margin-bottom:14px}.name{font-size:clamp(84px,27vw,200px)}}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr) 30px;gap:10px 12px}.row .d{grid-column:1}.row .k{display:none}.row .ar{grid-row:1;grid-column:2}.row .inl{display:block;grid-column:1/-1;aspect-ratio:16/9;margin-top:10px}.peek{display:none}.shead,.about{grid-template-columns:minmax(0,1fr)}.shead p{justify-self:start}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{mix-blend-mode:normal;color:var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav .hide{display:none}.cols{grid-template-columns:minmax(0,1fr)}.pn dl{grid-template-columns:minmax(0,1fr);gap:6px}.pn dd{margin-bottom:14px}.name{font-size:clamp(84px,27vw,200px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.name span{opacity:1;transform:none}.big-p .w{color:var(--ink)}}
 </style>
 </head>
@@ -246,12 +247,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'
 <section class="contact" id="contact" data-tone="light"><div class="wrap">
   <p class="mono mut">Have a role or a project?</p>
   <a class="say" href="https://t.me/amredox">Let's talk<sup>↗</sup></a>
-  <div class="links">
-    <a href="https://t.me/amredox"><span>Telegram</span>@amredox</a>
-    <a href="https://x.com/amredox"><span>X</span>@amredox</a>
-    <a href="https://github.com/Redoxwork"><span>GitHub</span>Redoxwork</a>
-    <button id="copy"><span>Handle</span>Copy @amredox</button>
+  <div class="soc">
+    <a class="si" href="https://t.me/amredox" aria-label="Telegram @amredox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
+    <a class="si" href="https://x.com/amredox" aria-label="X @amredox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>X</span></a>
+    <a class="si" href="https://github.com/Redoxwork" aria-label="GitHub Redoxwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+    <button class="si" id="dc" aria-label="Copy Discord username Amredox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.956-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419z"/></svg><span>Discord</span></button>
   </div>
+  <p class="mono mut" id="toast" role="status" style="min-height:20px;margin:14px 0 0"></p>
   <footer class="mono"><span>© 2026 Redox</span><span>Press ~ for the terminal</span><a href="#top">Back to top ↑</a></footer>
 </div></section>
 </main>
@@ -290,7 +292,7 @@ const P=[
  {id:'shopsniff',name:'ShopSniff',k:'AI testing',m:'November 2026',when:'Nov 2026',d:'An AI agent that scores shops for dark patterns',art:'sniff',role:'Solo build',lede:'Hidden fees, fake countdowns and pre-ticked boxes are hard to catch by hand. ShopSniff sends an AI testing agent through a shop like a real buyer and scores what it finds.',build:['A Kane CLI agent walks the checkout and scores the shop from 0 to 100','GitHub Actions runs the check on every push and publishes the reports','The demo shop scored 0/100 in its shady version and 100/100 once fixed','Shipped with a live showcase site and a video walkthrough'],stack:'Kane CLI · GitHub Actions · Node.js · GitHub Pages',links:[['Live site','https://redoxwork.github.io/shopsniff/'],['Source','https://github.com/Redoxwork/shopsniff']]},
  {id:'streamguard',name:'StreamGuard',k:'AI agent',m:'November 2026',when:'Nov 2026',d:'AI moderator agent for live Kick chats',art:'guard',role:'Solo build on Telegraph Protocol',lede:'Busy stream chats need moderating, and viewers keep pasting token addresses that nobody has time to check. StreamGuard does both inside the chat.',build:['Agent watches Kick chat and moderates','Buys on-chain intelligence through Telegraph Protocol when it needs it','!ape command returns a quick token risk check right in chat'],stack:'AI agents · Node.js · Kick chat · Web3 APIs',links:[]},
  {id:'uproar',name:'UPROAR',k:'Platform',m:'October 2026',when:'Oct 2026',d:'Clipping rewards platform for brands and creators',art:'uproar',role:'Product design and full build',lede:'Brands fund campaigns and clippers earn per view. Every side needs its own view of campaigns, earnings and payouts, all in one connected product.',build:['Connected site with creator, brand and admin dashboards','Per-clip earnings caps, platform fees and withdrawal rules','Social account verification, Feeds and a creator leaderboard','Moving to Supabase auth and Cloudflare Pages for launch'],stack:'JavaScript · Supabase · Auth · Cloudflare Pages',links:[]},
- {id:'pickme',name:'PickMe',k:'Product',m:'October 2026',when:'Oct 2026',d:'Fair giveaway picker for Kick and Twitch streams',art:'pick',role:'Product, design, development',lede:'Streamers run chat giveaways, and spam and bots ruin them. PickMe counts one entry per viewer and picks people who are actually watching.',build:['Keyword entries, one per viewer no matter how much they spam','Filters for real, active chatters, plus pick rules each streamer can set','Live wager leaderboard with rank-up animations','Deployed on Render with its own domain'],stack:'JavaScript · Node.js · Chat APIs · Render',links:[['Visit usepickme.win','https://usepickme.win']]},
+ {id:'pickme',name:'PickMe',k:'Product',m:'October 2026',when:'Oct 2026',d:'Fair giveaway picker for Kick and Twitch streams',art:'pick',role:'Product, design, development',lede:'Streamers run chat giveaways, and spam and bots ruin them. PickMe counts one entry per viewer and picks people who are actually watching.',build:['Keyword entries, one per viewer no matter how much they spam','Filters for real, active chatters, plus pick rules each streamer can set','Live wager leaderboard with rank-up animations','Deployed on Render with its own domain'],stack:'JavaScript · Node.js · Chat APIs · Render',links:[]},
 {id:'xtracker',name:'X Tracker',k:'Bot',m:'September 2026',when:'Sep 2026',d:'Watches X accounts for keywords and alerts paying subscribers on Telegram',art:'xtrack',role:'Solo build and hosting',lede:'Subscribers wanted to know the moment certain X accounts posted about a topic, without refreshing all day. The bot watches the accounts and sends the post to Telegram within minutes.',build:['Watches 54 X accounts in staggered batches and matches each new post against a keyword list','Sends Telegram alerts with a preview and link, skipping pinned posts and anything already sent','Paid access through one-time tokens that grant 31 days, with automatic removal and a notice when time runs out','Runs nonstop in Docker on Fly.io after moving off GitHub Actions'],stack:'Python · Playwright · Telegram Bot API · Docker · Fly.io',links:[]},
 {id:'xgate',name:'X Gateway',k:'Bot',m:'September 2026',when:'Sep 2026',d:'Lets paying X subscribers into a private Telegram group, and removes them when they stop paying',art:'xgate',role:'Solo build and hosting',lede:'X has no way to give paying subscribers a private group chat. This bot links the two: people sign in with X, and only active subscribers get into the Telegram community.',build:['Members verify with X login (OAuth 2.0) and get a single-use invite that expires in 3 minutes','Daily checks remove anyone whose subscription lapsed and catch people who join through forwarded links','Hidden admin panel to add, remove, look up and export subscribers','Levelling system with 15 ranks, XP per message and leaderboards for about 134 members'],stack:'Node.js · Telegraf · X OAuth · Upstash Redis · Render',links:[]},
 {id:'xtool',name:'X Unfollow Tool',k:'Tool',m:'September 2026',when:'Sep 2026',d:'Free unfollow tool for X that runs on an iPhone, no paid API',art:'xtool',role:'Solo build',lede:'Cleaning up who you follow on X usually needs a paid API or a sketchy app. This is a free script that runs right in Safari on an iPhone and works through the list on its own.',build:['Unfollows in batches with random rests, so it can run while you do something else','Shows a preview of every batch before anything happens','Skips people who follow you back, with an option to target accounts inactive for 6+ months'],stack:'JavaScript · Userscripts · Safari on iOS',links:[]}
@@ -376,7 +378,7 @@ const CMD={
  work:()=>P.forEach(p=>ln(`<span class="a">${p.id.padEnd(13)}</span><span class="m">${esc(p.d)}</span>`)),
  ls:()=>CMD.work(),
  stack:()=>ln(ST.join(' · '),'m'),
- contact:()=>{ln('telegram  <a href="https://t.me/amredox">@amredox</a>');ln('x         <a href="https://x.com/amredox">@amredox</a>');ln('github    <a href="https://github.com/Redoxwork">Redoxwork</a>')},
+ contact:()=>{ln('telegram  <a href="https://t.me/amredox">@amredox</a>');ln('x         <a href="https://x.com/amredox">@amredox</a>');ln('github    <a href="https://github.com/Redoxwork">Redoxwork</a>');ln('discord   Amredox')},
  hire:()=>{ln('running checks…','m');setTimeout(()=>{ln('✓ ships to production');ln('✓ owns the deploy');ln('✓ replies fast');ln('→ <a href="https://t.me/amredox">message @amredox</a>','a')},450)},
  sudo:a=>a.join(' ')==='hire redox'?CMD.hire():ln('permission denied. try: sudo hire redox','m'),
  open:a=>{const i=P.findIndex(p=>p.id===String(a[0]||'').toLowerCase());if(i<0)ln('usage: open '+P.map(p=>p.id).join(' | '),'m');else{closeT();openCase(i)}},
@@ -391,7 +393,7 @@ addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(dr.classList.contains('on'))closeCase();else closeT()}
  if((e.key==='~'||e.key==='`')&&document.activeElement!==ti){e.preventDefault();openT()}});
 
-$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('@amredox');b.lastChild.textContent='Copied ✓'}catch{b.lastChild.textContent='@amredox'}setTimeout(()=>b.lastChild.textContent='Copy @amredox',1600)});
+$('#dc').addEventListener('click',async()=>{const t=$('#toast');try{await navigator.clipboard.writeText('Amredox');t.textContent='Discord username Amredox copied ✓'}catch{t.textContent='Discord: Amredox'}clearTimeout(window._tt);window._tt=setTimeout(()=>t.textContent='',3000)});
 }
 </script>
 </body>
