@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redox — Developer</title>
+<meta name="description" content="Redox — developer building web apps, websites, bots and automation.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' fill='%23efeee9' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%23ff5b2e'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Redox">
+<meta property="og:title" content="Redox — Full-stack developer">
+<meta property="og:description" content="Web apps, websites, bots and automation, shipped live. Open to work.">
+<meta property="og:url" content="https://redox-portfolio.vercel.app/">
+<meta property="og:image" content="https://redox-portfolio.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Redox — full-stack developer, open to work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@amredox">
+<meta name="twitter:title" content="Redox — Full-stack developer">
+<meta name="twitter:description" content="Web apps, websites, bots and automation, shipped live. Open to work.">
+<meta name="twitter:image" content="https://redox-portfolio.vercel.app/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident independent developer, editorial and quiet, with one hidden playful layer
+   IDEA: a source file rendered as a living surface: code characters flow like liquid under the cursor
+   PICTURE: full-bleed ASCII fluid field in the hero; drawn mini-interfaces for each project
+   COLOUR and TYPE: warm black, bone ink, one signal orange accent; Geist + Geist Mono
+   LAYOUT: meta bar, giant name, project index rows with cursor preview, marquee, about + build log, giant contact */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#0d0d0c}@property --ink{syntax:'<color>';inherits:true;initial-value:#efeee9}@property --mut{syntax:'<color>';inherits:true;initial-value:#8f8d86}@property --line{syntax:'<color>';inherits:true;initial-value:#2a2926}
+:root{color-scheme:dark;--on:#000;--bg2:#141412;--acc:#ff5b2e;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--e:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{--bg:#0d0d0c;--ink:#efeee9;--mut:#8f8d86;--line:#2a2926;margin:0;background:var(--bg);color:var(--ink);transition:--bg 1.1s var(--e),--ink 1.1s var(--e),--mut 1.1s var(--e),--line 1.1s var(--e);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#000}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,18px)}
+.mono{font:500 13px/1.4 var(--mono);letter-spacing:.01em}
+.mut{color:var(--mut)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* light bands */
+body.light{--bg:#efeee9;--ink:#121210;--mut:#6b6962;--line:#d8d6ce;--on:#fff}
+.lt{--ink:#121210;--mut:#6b6962;--line:#d8d6ce;--on:#fff;background:#efeee9;color:var(--ink)}
+.lt ::selection{color:#fff}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:40;mix-blend-mode:difference;color:#fff}
+.bar{display:flex;align-items:center;gap:20px;height:64px;flex-wrap:wrap}
+.brand{font:600 18px var(--sans);letter-spacing:-.02em}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a,.nav button{font:500 13px var(--mono);padding:12px 10px;background:none;border:0;color:inherit;cursor:pointer}
+.nav a:hover,.nav button:hover{text-decoration:underline;text-underline-offset:4px}
+/* hero */
+.hero{--ink:#efeee9;--mut:#8f8d86;--line:#2a2926;background:#0d0d0c;color:var(--ink);position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 22%,rgba(13,13,12,.55) 42%,transparent 70%)}
+.hin{position:relative;z-index:2;width:100%;padding-bottom:clamp(20px,4vh,44px)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.meta div span{display:block;color:var(--mut)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
+.name{font:600 clamp(96px,23vw,360px)/.8 var(--sans);letter-spacing:-.075em;margin:0 0 0 -.04em;white-space:nowrap}
+.name span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--e)}
+.ready .name span{transform:none}
+.mask{overflow:hidden;display:block;padding-bottom:.04em}
+.tag{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:18px}
+.tag p{margin:0;font:500 clamp(20px,2.2vw,28px)/1.25 var(--sans);letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+.tag p em{font-style:normal;color:var(--acc)}
+.scroll-hint{display:flex;gap:10px;align-items:center}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:sh 2s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* hero light */
+.lamp{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(55% 60% at 78% 0%,rgba(255,238,218,.16),transparent 70%),radial-gradient(28% 30% at var(--lx,78%) var(--ly,10%),rgba(255,91,46,.10),transparent 70%)}
+/* sections */
+section{position:relative}
+.sec{padding:clamp(80px,12vw,160px) 0}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin-bottom:clamp(36px,5vw,64px);align-items:end}
+h2{font:600 clamp(40px,6vw,84px)/.95 var(--sans);letter-spacing:-.05em;margin:0;text-wrap:balance}
+.shead p{margin:0;color:var(--mut);max-width:46ch;justify-self:end}
+/* project index */
+.mo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:clamp(72px,8vw,112px) 0 16px;border-bottom:1px solid var(--line);color:var(--mut)}.mo:first-child{padding-top:0}.mo b em{font-style:normal;color:var(--acc)}.mo b{font:600 clamp(18px,1.6vw,22px)/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,2fr) 40px;gap:20px;align-items:center;padding:clamp(22px,2.6vw,34px) 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left;font:inherit}
+.row .rt{display:block;font:600 clamp(30px,4.4vw,60px)/1 var(--sans);letter-spacing:-.045em;margin:0;transition:transform .5s var(--e),color .3s}
+.row .d{color:var(--mut);font-size:16px}
+.row .k{color:var(--mut);text-align:right}
+.row .ar{font:22px var(--mono);transition:transform .4s var(--e);justify-self:end}
+.row::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.row:hover::before,.row:focus-visible::before{transform:scaleX(1)}
+.row:hover .rt,.row:focus-visible .rt{transform:translateX(14px)}
+.row:hover .ar,.row:focus-visible .ar{transform:rotate(-45deg);color:var(--acc)}
+.row:focus-visible{outline:none}
+.row .inl{display:none}
+.peek{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10.5;z-index:30;pointer-events:none;border-radius:10px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .35s var(--e)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* drawn mini-interfaces */
+.art{--ink:#efeee9;--mut:#8f8d86;width:100%;height:100%;background:#1b1a17;border:1px solid #33312c;border-radius:10px;padding:16px;font:500 11px/1.3 var(--mono);color:var(--mut);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+.art .top{display:flex;justify-content:space-between;color:var(--ink)}
+.art .ln{display:flex;align-items:center;gap:8px}
+.art .b{height:7px;border-radius:4px;background:#3a3833}
+.art .b.a{background:var(--acc)}
+.art .pod{display:flex;align-items:end;gap:8px;height:62px;margin:4px 0}
+.art .pod i{flex:1;background:#2f2d29;border-radius:5px 5px 0 0;display:flex;justify-content:center;padding-top:5px;color:var(--ink);font-style:normal}
+.art .pod i:nth-child(1){height:72%}.art .pod i:nth-child(3){height:54%}.art .pod i:nth-child(2){height:100%;background:var(--acc);color:#000}
+.art .chat{background:#24231f;border-radius:7px;padding:6px 9px;align-self:flex-start}
+.art .chat.me{align-self:flex-end;background:var(--acc);color:#000}
+.art .big{font:600 58px/1 var(--sans);letter-spacing:-.05em;color:var(--ink)}
+.art .big s{color:var(--mut);text-decoration-thickness:3px}
+.art .hp{display:flex;gap:10px}.art .hp div{flex:1;height:9px;border-radius:2px;background:#33312c;overflow:hidden}.art .hp div i{display:block;height:100%;background:var(--acc)}
+.art .fight{flex:1;display:flex;justify-content:space-around;align-items:end;border-bottom:2px solid #33312c}
+.art .fig{width:30px;height:62px;background:var(--ink);border-radius:15px 15px 4px 4px}.art .fig.r{background:#55524b;height:56px}
+.art .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.art .kpi div{background:#24231f;border-radius:6px;padding:7px}.art .kpi b{display:block;color:var(--ink);font-size:14px}
+.art svg{width:100%;flex:1}
+.art .cam{flex:1;display:flex;align-items:center;gap:14px;background:#24231f;border-radius:8px;padding:10px 12px}
+.art .face{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 40%,#1b1a17 5px,transparent 6px),radial-gradient(circle at 65% 40%,#1b1a17 5px,transparent 6px),var(--ink);flex:none}
+.art .wv{display:flex;gap:3px;align-items:center;height:32px;flex:1}.art .wv i{flex:1;max-width:4px;background:var(--acc);border-radius:2px;animation:wv .9s ease-in-out infinite alternate}
+@keyframes wv{from{transform:scaleY(.35)}}
+.art .live{color:var(--acc)}
+.art .cards{flex:1;display:flex;gap:8px}.art .cards div{flex:1;border-radius:6px;background:#2a2925;border:1px solid #3a3833;display:flex;align-items:flex-end;padding:6px;font-size:9px;color:var(--ink)}.art .cards div.a{background:var(--acc);border-color:var(--acc);color:#000}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:48px;padding-right:48px;animation:mq 40s linear infinite;font:500 clamp(22px,3vw,40px)/1 var(--sans);letter-spacing:-.03em}
+.mq span::after{content:"/";color:var(--acc);margin-left:48px}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px)}
+.big-p{font:500 clamp(26px,3.3vw,44px)/1.15 var(--sans);letter-spacing:-.035em;margin:0 0 56px;text-wrap:pretty}
+.big-p .w{color:color-mix(in srgb,var(--ink) 20%,var(--bg));transition:color .5s}
+.big-p .w.on{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.cols h4{margin:0 0 14px;font:500 13px var(--mono);color:var(--mut)}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cols li span{color:var(--mut);white-space:nowrap;font:500 13px var(--mono)}
+.cols li div{display:flex;flex-direction:column;gap:2px}.cols li small{color:var(--mut);font-size:15px;line-height:1.35}
+/* skills */
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px)}
+.sg{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.sg:last-child{border-bottom:1px solid var(--line)}
+.sg h3{margin:0;font:600 20px/1.3 var(--sans);letter-spacing:-.02em}
+.sg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sg li{font:500 14px/1 var(--mono);padding:9px 12px;border:1px solid var(--line);border-radius:99px;transition:border-color .3s,color .3s}
+.sg li:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:900px){.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* contact */
+.contact{padding:clamp(90px,14vw,190px) 0 40px}
+.say{display:block;font:600 clamp(64px,15vw,240px)/.85 var(--sans);letter-spacing:-.07em;margin:22px 0 40px;transition:color .3s}
+.say:hover,.say:focus-visible{color:var(--acc);outline:none}
+.say sup{font-size:.22em;letter-spacing:0;vertical-align:top;position:relative;top:.4em;margin-left:.1em}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:22px}
+.links a,.links button{font:500 15px var(--sans);color:var(--ink);background:none;border:0;padding:8px 0;text-align:left;cursor:pointer;min-height:44px}
+.links a:hover,.links button:hover{color:var(--acc)}
+.links span{display:block;color:var(--mut);font:500 12px var(--mono)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:60px 0 28px;color:var(--mut)}
+/* case drawer */
+.dr{position:fixed;inset:0;z-index:60;visibility:hidden}
+.dr.on{visibility:visible}
+.dr .sh{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .4s}
+.dr.on .sh{opacity:1}
+.dr .pn{position:absolute;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg2);border-left:1px solid var(--line);overflow-y:auto;padding:clamp(22px,4vw,48px);transform:translateX(100%);transition:transform .6s var(--e)}
+.dr.on .pn{transform:none}
+.pn.lt{background:#f5f4ef}.pn .cl{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:inherit;color:var(--ink);font:18px var(--mono);cursor:pointer}
+.pn h3{font:600 clamp(44px,7vw,72px)/.95 var(--sans);letter-spacing:-.05em;margin:28px 0 16px}
+.pn .lede{font-size:20px;line-height:1.4;margin:0 0 28px}
+.pn .shot{aspect-ratio:16/10;margin-bottom:34px}.pn .shot .art{justify-content:center;gap:12px;padding:26px;font-size:13px}.pn .shot .pod{height:96px}
+.pn dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px 20px;margin:0 0 34px;border-top:1px solid var(--line);padding-top:24px}
+.pn dt{font:500 13px var(--mono);color:var(--mut);padding-top:3px}
+.pn dd{margin:0}
+.pn ul{margin:0;padding-left:18px}.pn li{margin:0 0 8px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--on);font:600 15px var(--sans);margin:0 10px 10px 0}
+.cta.o{background:none;color:var(--ink);border:1px solid var(--line)}
+.cta:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+/* terminal overlay */
+.tm{position:fixed;left:50%;bottom:20px;z-index:70;width:min(640px,calc(100% - 24px));background:#0a0a09;border:1px solid var(--line);border-radius:12px;font:14px/1.6 var(--mono);box-shadow:0 30px 80px rgba(0,0,0,.7);transform:translate(-50%,calc(100% + 40px));transition:transform .5s var(--e)}
+.tm.on{transform:translate(-50%,0)}
+.tm .th{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);color:var(--mut);font-size:12px}
+.tm .th button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;min-height:36px;padding:0 10px}
+#to{height:min(300px,45svh);overflow-y:auto;padding:12px 16px}
+#to p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}#to .a{color:var(--acc)}#to .m{color:var(--mut)}#to a{text-decoration:underline}
+.tm form{display:flex;gap:8px;padding:8px 16px 12px;align-items:center}
+.tm label{color:var(--acc)}
+.tm input{flex:1;background:none;border:0;color:var(--ink);font:16px var(--mono);outline:none;min-height:36px}
+/* colour flow: page palette follows the section in the middle of the screen */
+const tn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.classList.toggle('light',e.target.dataset.tone==='light')}),{rootMargin:'-48% 0px -48% 0px'});
+document.querySelectorAll('[data-tone]').forEach(el=>tn.observe(el));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&!a.target){a.target='_blank';a.rel='noopener'}},true);
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--e),transform 1s var(--e)}
+.rv.on{opacity:1;transform:none}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr) 30px;gap:10px 12px}.row .d{grid-column:1}.row .k{display:none}.row .ar{grid-row:1;grid-column:2}.row .inl{display:block;grid-column:1/-1;aspect-ratio:16/9;margin-top:10px}.peek{display:none}.shead,.about{grid-template-columns:minmax(0,1fr)}.shead p{justify-self:start}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nav .hide{display:none}.cols{grid-template-columns:minmax(0,1fr)}.pn dl{grid-template-columns:minmax(0,1fr);gap:6px}.pn dd{margin-bottom:14px}.name{font-size:clamp(84px,27vw,200px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.name span{opacity:1;transform:none}.big-p .w{color:var(--ink)}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#top">Redox©</a>
+  <nav class="nav"><a href="#work">Work</a><a class="hide" href="#about">About</a><a class="hide" href="#skills">Skills</a><a href="#contact">Contact</a><button id="topen" aria-label="Open terminal">[~]</button></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" data-tone="dark">
+  <canvas id="field" aria-hidden="true"></canvas><div class="lamp" aria-hidden="true"></div>
+  <div class="wrap hin">
+    <div class="meta mono">
+      <div><span>Role</span>Full-stack developer</div>
+      <div><span>Focus</span>Web apps, sites &amp; bots</div>
+      <div><span>Working</span>Remote, worldwide</div>
+      <div><span>Status</span><i class="dot"></i>Open to work</div>
+    </div>
+    <h1 class="name" aria-label="Redox"><span class="mask"><span>Redox</span></span></h1>
+    <div class="tag">
+      <p>I design and ship <em id="rot">web apps</em> that real people use, from first commit to live server.</p>
+      <div class="scroll-hint mono mut"><i></i>Scroll</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" data-tone="light"><div class="wrap">
+  <div class="shead"><h2 class="rv">Selected work</h2><p class="rv">Client builds and products, newest first. Open any one for the full case study.</p></div>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<div class="mq" aria-label="Tools I use" data-tone="dark"><div id="mq1"></div><div aria-hidden="true" id="mq2"></div></div>
+
+<section class="sec" id="about" data-tone="dark"><div class="wrap about">
+  <p class="mono mut rv">About</p>
+  <div>
+    <p class="big-p" id="bio">I'm Redox, a developer who likes the whole job. I talk to the user, design the screens, write the code, set up the server and stay on after launch. I work with streamers, brands and startups.</p>
+    <div class="cols">
+      <div class="rv"><h4>Clients</h4><ul id="clients"></ul></div>
+      <div class="rv"><h4>What I do</h4><ul>
+        <li>Web apps &amp; dashboards</li><li>Websites &amp; landing pages</li><li>Bots for Telegram &amp; Kick</li><li>APIs, logins &amp; integrations</li><li>Servers, domains &amp; deploys</li><li>Stream overlays &amp; tools</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="skills" data-tone="dark" style="padding-top:0"><div class="wrap sk">
+  <div><p class="mono mut rv">Skills</p><h2 class="rv" style="margin-top:14px">What I work with</h2></div>
+  <div id="skillgrid" class="rv"></div>
+</div></section>
+
+<section class="contact" id="contact" data-tone="light"><div class="wrap">
+  <p class="mono mut">Have a role or a project?</p>
+  <a class="say" href="https://t.me/amredox">Let's talk<sup>↗</sup></a>
+  <div class="links">
+    <a href="https://t.me/amredox"><span>Telegram</span>@amredox</a>
+    <a href="https://x.com/amredox"><span>X</span>@amredox</a>
+    <a href="https://github.com/Redoxwork"><span>GitHub</span>Redoxwork</a>
+    <button id="copy"><span>Handle</span>Copy @amredox</button>
+  </div>
+  <footer class="mono"><span>© 2026 Redox</span><span>Press ~ for the terminal</span><a href="#top">Back to top ↑</a></footer>
+</div></section>
+</main>
+
+<div class="peek" id="peek"></div>
+<div class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="sh" id="dsh"></div><div class="pn lt" id="pn"></div></div>
+<div class="tm" id="tm" aria-hidden="true">
+  <div class="th"><span>redox@portfolio ~ zsh</span><button id="tclose" aria-label="Close terminal">esc ✕</button></div>
+  <div id="to" aria-live="polite"></div>
+  <form id="tf" autocomplete="off"><label for="ti">→</label><input id="ti" spellcheck="false" placeholder="try: help" aria-label="Terminal command"></form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+
+const ART={
+ lb:`<div class="art"><div class="top"><span>Monthly race</span><span>$1,500</span></div><div class="pod"><i>2</i><i>1</i><i>3</i></div>${[90,74,61,48].map((w,i)=>`<div class="ln"><span>0${i+4}</span><div class="b" style="width:${w}%"></div></div>`).join('')}</div>`,
+ pick:`<div class="art"><div class="top"><span>Giveaway · !join</span><span>00:42</span></div><div class="chat">!join</div><div class="chat">!join !join !join</div><div class="chat">gl everyone</div><div class="chat me">Winner picked ✓</div><div class="ln" style="margin-top:auto"><span>Entries</span><div class="b a" style="flex:1"></div><span>212</span></div></div>`,
+ sniff:`<div class="art"><div class="top"><span>Dark-pattern score</span><span>Kane CLI</span></div><div class="big"><s>0</s> → 100</div><div class="ln"><span>Fake timer</span><div class="b" style="flex:1"></div><span>fixed</span></div><div class="ln"><span>Hidden fees</span><div class="b" style="flex:1"></div><span>fixed</span></div><div class="ln"><span>Pre-ticked</span><div class="b a" style="flex:1"></div><span>pass</span></div></div>`,
+ guard:`<div class="art"><div class="top"><span>Kick chat</span><span>agent: on</span></div><div class="chat">gm chat</div><div class="chat" style="text-decoration:line-through;opacity:.5">buy my coin → link</div><div class="chat">!ape 7xKX…9fQ</div><div class="chat me">Liquidity locked · 2 holders own 61% · risky</div></div>`,
+ hubie:`<div class="art"><div class="top"><span class="live">● LIVE</span><span>24/7 on air</span></div><div class="cam"><div class="face"></div><div class="wv">${[40,80,55,100,70,35,90,60,75,45,85,50,65,30].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*-.13}s"></i>`).join('')}</div></div><div class="chat">!play dice</div><div class="chat me">say less, rolling dice now</div></div>`,
+ mequest:`<div class="art"><div class="top"><span>Season 1 · cards</span><span>on chain</span></div><div class="cards"><div>Common</div><div>Rare</div><div>Epic</div><div class="a">Legendary</div></div><div class="ln"><span>✓ Quest verified</span><div class="b a" style="flex:1"></div><span>+50 pts</span></div></div>`,
+ budget:`<div class="art"><div class="top"><span>Agent spend · all chains</span><span>$500 cap</span></div><div class="big" style="font-size:44px">$500<s style="font-size:20px;margin-left:8px;text-decoration:none">/ $500</s></div>${[['Chain A',62],['Chain B',24],['Chain C',14]].map(c=>`<div class="ln"><span style="width:52px">${c[0]}</span><div class="b" style="width:${c[1]}%"></div></div>`).join('')}<div class="chat me">Cap reached · wallets frozen</div></div>`,
+ xtool:`<div class="art"><div class="top"><span>Unfollow queue</span><span>batch 50</span></div>${[['account_01','inactive 7 mo','✓'],['account_02','follows you','skip'],['account_03','inactive 1 yr','✓'],['account_04','follows you','skip'],['account_05','inactive 9 mo','✓']].map(a=>`<div class="ln"><span style="color:var(--ink);flex:1">@${a[0]}</span><span>${a[1]}</span><span style="width:30px;text-align:right;color:${a[2]==='skip'?'var(--mut)':'var(--acc)'}">${a[2]}</span></div>`).join('')}<div class="ln" style="margin-top:auto"><span>Next batch in 58 min</span></div></div>`,
+ xtrack:`<div class="art"><div class="top"><span>Telegram · Tracker bot</span><span>54 accounts</span></div><div class="chat">New post from @account_12 matches your keyword</div><div class="chat" style="opacity:.75">“…giveaway live now, link in bio…”</div><div class="chat me">Open post ↗</div><div class="ln" style="margin-top:auto"><span>Checked 2 min ago</span><div class="b a" style="flex:1"></div><span>live</span></div></div>`,
+ xgate:`<div class="art"><div class="top"><span>Telegram · Gateway bot</span><span>/start</span></div><div class="chat me" style="align-self:flex-start">Verify with X</div><div class="chat">✓ @account_07 is an active subscriber</div><div class="chat">Your invite link · expires in 3:00</div><div class="ln" style="margin-top:auto"><span>Daily check</span><div class="b a" style="flex:1"></div><span>134 members</span></div></div>`,
+ uproar:`<div class="art"><div class="kpi"><div>Views<b>2.4M</b></div><div>Clips<b>318</b></div><div>Paid<b>$6.1k</b></div></div><svg viewBox="0 0 300 90" preserveAspectRatio="none"><polyline points="0,80 40,70 80,74 120,52 160,58 200,34 240,30 300,8" fill="none" stroke="#ff5b2e" stroke-width="2.5"/><polyline points="0,85 60,80 120,76 180,70 240,62 300,55" fill="none" stroke="#55524b" stroke-width="2"/></svg><div class="mono" style="font-size:10px">Sample figures</div></div>`
+};
+const P=[
+{id:'mequest',name:'MeQuest',k:'Web3 app',m:'December 2026',when:'Nov 2026 – now, live on testnet',d:'Quests that verify themselves, with collectible on-chain cards',art:'mequest',role:'Design, smart contracts and front end',lede:'Projects post quests, and the chain checks for itself whether each wallet really did them. People who finish them collect rarity cards that other apps can read and build on.',build:['Smart contracts on Gno.land where every quest is public code that checks a wallet automatically','Soulbound cards in four rarities with serial numbers, supply caps, points and rank titles','Quest rewards locked in escrow, paid out only on a verified claim and refunded when a quest expires','Static site that reads the chain directly and signs actions through the Adena wallet, with no backend'],stack:'Gno smart contracts · JavaScript · Adena wallet · GitHub Pages',links:[['Live site','https://redoxwork.github.io/mequest/'],['Source','https://github.com/Redoxwork/mequest']]},
+ {id:'usecodealex',name:'UseCodeAlex',k:'Client',m:'November 2026',when:'Nov 2026 – now, live',d:'Live wager leaderboards and giveaways for a Kick streamer',art:'lb',role:'Design, front end, back end, server',lede:'One site where a streamer’s viewers follow two wager races, sign in with Kick and win live giveaways. It updates itself from partner APIs, so the streamer never edits anything by hand.',build:['Two leaderboards fed by the Vega and Rugs.fun partner APIs on a timed refresh','Kick OAuth sign-in, live status through webhooks, chat-bot giveaways with timed claims','Admin panel for race dates, prizes and payouts, published to the live site','Node.js on a Hetzner VPS behind Caddy and Cloudflare, with SSH-key login and auto security updates'],stack:'Node.js · REST APIs · OAuth · Webhooks · Linux · Cloudflare',links:[['Visit site','https://usecodealex.com']]},
+ {id:'hubie',name:'Hubie',k:'AI · Streaming',m:'November 2026',when:'Nov 2026',d:'An AI streamer that runs live on Kick 24/7',art:'hubie',role:'Solo build: avatar, brain, game bot and streaming server',lede:'An AI character that streams on Kick around the clock with nobody at the keyboard. It plays games, talks to chat in its own voice and keeps itself online.',build:['Animated avatar driven over WebSockets, lip-synced to a text-to-speech voice','LLM brain with a written persona that reads Kick chat, replies, jokes and takes requests like !play','A headless browser plays the games while ffmpeg streams the whole scene to Kick','A watchdog and relay keep it on air 24/7; one unbroken broadcast ran 64 hours, 44 of them with no human input'],stack:'Playwright · Gemini · Kokoro TTS · ffmpeg · WebSockets · Linux VPS',links:[['Source','https://github.com/Redoxwork/Hubie'],['Kick channel','https://kick.com/iamhubie']]},
+{id:'budget',name:'Budget Guard',k:'Web3 · AI',m:'November 2026',when:'Nov 2026',d:'A spending cap that freezes an AI agent’s wallets across chains',art:'budget',role:'Solo build on Reactive Network',lede:'AI agents can now spend money on their own, across many chains at once. Budget Guard gives them one hard budget and stops them the moment they go over it.',build:['One spending limit that covers every chain an agent uses','Reactive Network contracts watch the agent’s spending and freeze its wallets once the cap is hit','Showcase site and a video walkthrough of the full flow'],stack:'Reactive Network · Smart contracts · JavaScript',links:[['Source','https://github.com/Redoxwork/agent-budget-guard']]},
+ {id:'shopsniff',name:'ShopSniff',k:'AI testing',m:'November 2026',when:'Nov 2026',d:'An AI agent that scores shops for dark patterns',art:'sniff',role:'Solo build',lede:'Hidden fees, fake countdowns and pre-ticked boxes are hard to catch by hand. ShopSniff sends an AI testing agent through a shop like a real buyer and scores what it finds.',build:['A Kane CLI agent walks the checkout and scores the shop from 0 to 100','GitHub Actions runs the check on every push and publishes the reports','The demo shop scored 0/100 in its shady version and 100/100 once fixed','Shipped with a live showcase site and a video walkthrough'],stack:'Kane CLI · GitHub Actions · Node.js · GitHub Pages',links:[['Live site','https://redoxwork.github.io/shopsniff/'],['Source','https://github.com/Redoxwork/shopsniff']]},
+ {id:'streamguard',name:'StreamGuard',k:'AI agent',m:'November 2026',when:'Nov 2026',d:'AI moderator agent for live Kick chats',art:'guard',role:'Solo build on Telegraph Protocol',lede:'Busy stream chats need moderating, and viewers keep pasting token addresses that nobody has time to check. StreamGuard does both inside the chat.',build:['Agent watches Kick chat and moderates','Buys on-chain intelligence through Telegraph Protocol when it needs it','!ape command returns a quick token risk check right in chat'],stack:'AI agents · Node.js · Kick chat · Web3 APIs',links:[]},
+ {id:'uproar',name:'UPROAR',k:'Platform',m:'October 2026',when:'Oct 2026',d:'Clipping rewards platform for brands and creators',art:'uproar',role:'Product design and full build',lede:'Brands fund campaigns and clippers earn per view. Every side needs its own view of campaigns, earnings and payouts, all in one connected product.',build:['Connected site with creator, brand and admin dashboards','Per-clip earnings caps, platform fees and withdrawal rules','Social account verification, Feeds and a creator leaderboard','Moving to Supabase auth and Cloudflare Pages for launch'],stack:'JavaScript · Supabase · Auth · Cloudflare Pages',links:[]},
+ {id:'pickme',name:'PickMe',k:'Product',m:'October 2026',when:'Oct 2026',d:'Fair giveaway picker for Kick and Twitch streams',art:'pick',role:'Product, design, development',lede:'Streamers run chat giveaways, and spam and bots ruin them. PickMe counts one entry per viewer and picks people who are actually watching.',build:['Keyword entries, one per viewer no matter how much they spam','Filters for real, active chatters, plus pick rules each streamer can set','Live wager leaderboard with rank-up animations','Deployed on Render with its own domain'],stack:'JavaScript · Node.js · Chat APIs · Render',links:[['Visit usepickme.win','https://usepickme.win']]},
+{id:'xtracker',name:'X Tracker',k:'Bot',m:'September 2026',when:'Sep 2026',d:'Watches X accounts for keywords and alerts paying subscribers on Telegram',art:'xtrack',role:'Solo build and hosting',lede:'Subscribers wanted to know the moment certain X accounts posted about a topic, without refreshing all day. The bot watches the accounts and sends the post to Telegram within minutes.',build:['Watches 54 X accounts in staggered batches and matches each new post against a keyword list','Sends Telegram alerts with a preview and link, skipping pinned posts and anything already sent','Paid access through one-time tokens that grant 31 days, with automatic removal and a notice when time runs out','Runs nonstop in Docker on Fly.io after moving off GitHub Actions'],stack:'Python · Playwright · Telegram Bot API · Docker · Fly.io',links:[]},
+{id:'xgate',name:'X Gateway',k:'Bot',m:'September 2026',when:'Sep 2026',d:'Lets paying X subscribers into a private Telegram group, and removes them when they stop paying',art:'xgate',role:'Solo build and hosting',lede:'X has no way to give paying subscribers a private group chat. This bot links the two: people sign in with X, and only active subscribers get into the Telegram community.',build:['Members verify with X login (OAuth 2.0) and get a single-use invite that expires in 3 minutes','Daily checks remove anyone whose subscription lapsed and catch people who join through forwarded links','Hidden admin panel to add, remove, look up and export subscribers','Levelling system with 15 ranks, XP per message and leaderboards for about 134 members'],stack:'Node.js · Telegraf · X OAuth · Upstash Redis · Render',links:[]},
+{id:'xtool',name:'X Unfollow Tool',k:'Tool',m:'September 2026',when:'Sep 2026',d:'Free unfollow tool for X that runs on an iPhone, no paid API',art:'xtool',role:'Solo build',lede:'Cleaning up who you follow on X usually needs a paid API or a sketchy app. This is a free script that runs right in Safari on an iPhone and works through the list on its own.',build:['Unfollows in batches with random rests, so it can run while you do something else','Shows a preview of every batch before anything happens','Skips people who follow you back, with an option to target accounts inactive for 6+ months'],stack:'JavaScript · Userscripts · Safari on iOS',links:[]}
+];
+const CL=[['Kick streamer','Leaderboard site, giveaways and Discord revamp','2026'],['Kick streamer','Full OBS stream overlay pack','2026'],['Gaming affiliate','Wager leaderboard site','2026'],['Collectibles project','Token website and roadmap','2026'],['Solana project','Presale site with wallet connect','2026']];
+const SK=[['Front end',['HTML & CSS','JavaScript','TypeScript','Responsive UI','Canvas & motion','Three.js / WebGL']],['Back end',['Node.js','Python','REST APIs','Webhooks','OAuth logins','Supabase','Auth & databases']],['Bots & AI',['Telegram bots','Kick chat bots','X automation','AI agents','LLM APIs','Playwright','Text-to-speech']],['Shipping',['Linux VPS','Caddy & HTTPS','Docker','Cloudflare','GitHub Actions','Fly.io','Vercel','Render']],['Web3',['Solana wallets','Token data APIs','Partner & affiliate APIs']]];
+const ST=['JavaScript','TypeScript','Node.js','Three.js','REST APIs','Webhooks','OAuth','Supabase','Telegram bots','Kick bots','GitHub Actions','Linux servers','Cloudflare','Solana'];
+
+/* ASCII fluid field */
+const cv=$('#field'),cx=cv.getContext('2d');let W,H,cw,ch,nc,nr,px=-1e4,py=-1e4,sx=-1e4,sy=-1e4,vis=true,t0=performance.now();
+const RAMP=' .·:-=+*%#';const CODE='{}<>/=;()[]01λ';
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);cw=W<600?9:11;ch=cw*1.7;nc=Math.ceil(W/cw);nr=Math.ceil(H/ch);cx.font=`500 ${cw*1.15}px Geist Mono,monospace`;cx.textBaseline='top'}
+const ro=new ResizeObserver(()=>{size();if(RM)frame(0)});ro.observe(cv);
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;const lp=document.querySelector('.lamp');if(lp&&py<r.height){lp.style.setProperty('--lx',px+'px');lp.style.setProperty('--ly',py+'px')}},{passive:true});
+const vo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vo.observe(cv);
+function frame(t){
+ cx.clearRect(0,0,W,H);sx+=(px-sx)*.08;sy+=(py-sy)*.08;
+ for(let r=0;r<nr;r++){const y=r*ch;for(let c=0;c<nc;c++){const x=c*cw;
+  let v=Math.sin(x*.011+t*.5)+Math.sin(y*.017-t*.4)+Math.sin((x+y)*.006+t*.3)+Math.sin(Math.hypot(x-W*.7,y-H*.35)*.012-t*.8);
+  const dx=x-sx,dy=y-sy,dd=Math.sqrt(dx*dx+dy*dy),near=dd<170;
+  if(near)v+=2.2*(1-dd/170)*Math.sin(dd*.09-t*5);
+  const n=(v+4)/8;if(n<.38&&!near)continue;
+  const i=Math.min(RAMP.length-1,Math.max(0,(n*RAMP.length)|0));
+  let g=RAMP[i];if(i>7&&((c*7+r*13+(t*2|0))%11===0))g=CODE[(c+r)%CODE.length];
+  const L=Math.max(0,1-Math.hypot(x-W*.78,y)/(W*.6));cx.fillStyle=near&&n>.55?'#ff5b2e':`rgba(255,246,234,${Math.min(.85,.05+n*.38+L*.32).toFixed(2)})`;cx.fillText(g,x,y)}}}
+function loop(){requestAnimationFrame(loop);if(!vis)return;frame((performance.now()-t0)/1000)}
+if(RM)frame(0);else loop();
+
+/* intro */
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),120));
+
+
+/* scramble word */
+const GL='abcdefghijklmnopqrstuvwxyz{}<>/=';
+function scr(el,txt,ms=700){if(RM){el.textContent=txt;return}const s=performance.now();(function f(n){const p=Math.min((n-s)/ms,1),k=Math.floor(p*txt.length);el.textContent=txt.slice(0,k)+[...txt.slice(k)].map(c=>c===' '?' ':GL[Math.random()*GL.length|0]).join('');if(p<1)requestAnimationFrame(f)})(s)}
+const RT=['web apps','websites','bots','dashboards','automation','browser games'];let ri=0;
+setInterval(()=>{ri=(ri+1)%RT.length;scr($('#rot'),RT[ri])},2800);
+
+/* rows */
+const MO=[...new Set(P.map(p=>p.m))],MT={'September 2026':'X tools'};
+$('#rows').innerHTML=MO.map(m=>{const g=P.map((p,i)=>[p,i]).filter(x=>x[0].m===m);return `<div class="mo mono"><b>${esc(m)}${MT[m]?` <em>· ${esc(MT[m])}</em>`:''}</b><span>${g.length} ${g.length>1?'projects':'project'}</span></div>`+g.map(([p,i])=>`<button class="row rv" data-i="${i}"><span class="rt">${esc(p.name)}</span><span class="d">${esc(p.d)}</span><span class="k mono">${esc(p.k)}</span><span class="ar" aria-hidden="true">→</span><span class="inl">${ART[p.art]}</span></button>`).join('')}).join('');
+const pk=$('#peek');let tx=0,ty=0,cxp=0,cyp=0,px0=0;
+document.querySelectorAll('.row').forEach(r=>{
+ r.addEventListener('pointerenter',()=>{if(!FINE)return;const b=r.getBoundingClientRect();px0=b.left+b.width*.6;pk.innerHTML=ART[P[+r.dataset.i].art];pk.classList.add('on')});
+ r.addEventListener('pointerleave',()=>pk.classList.remove('on'));
+ r.addEventListener('click',()=>openCase(+r.dataset.i))});
+addEventListener('pointermove',e=>{tx=px0+(e.clientX-px0)*.12;ty=e.clientY},{passive:true});
+(function pf(){requestAnimationFrame(pf);cxp+=(tx-cxp)*.14;cyp+=(ty-cyp)*.14;pk.style.left=Math.min(cxp,innerWidth-180)+'px';pk.style.top=cyp+'px'})();
+
+/* case drawer */
+const dr=$('#dr');let back=null;
+function openCase(i){const p=P[i];back=document.activeElement;pk.classList.remove('on');
+ $('#pn').innerHTML=`<button class="cl" id="dcl" aria-label="Close">✕</button><p class="mono mut">${esc(p.k)} · ${esc(p.when)}</p><h3 id="dt">${esc(p.name)}</h3><p class="lede">${esc(p.lede)}</p><div class="shot">${ART[p.art]}</div><dl><dt>Role</dt><dd>${esc(p.role)}</dd><dt>What I built</dt><dd><ul>${p.build.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></dd><dt>Stack</dt><dd>${esc(p.stack)}</dd></dl>${p.links.map((l,j)=>`<a class="cta${j?' o':''}" href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')}<p class="mono mut" style="margin-top:28px">${i<P.length-1?`<button class="cta o" id="nx" style="cursor:pointer">Next: ${esc(P[i+1].name)} →</button>`:''}</p>`;
+ dr.classList.add('on');document.body.style.overflow='hidden';document.querySelector('main').inert=true;document.querySelector('header').inert=true;$('#dcl').focus();$('#dcl').onclick=closeCase;const nx=$('#nx');if(nx)nx.onclick=()=>{$('#pn').scrollTop=0;openCase(i+1)}}
+function closeCase(){dr.classList.remove('on');document.body.style.overflow='';document.querySelector('main').inert=false;document.querySelector('header').inert=false;back&&back.focus()}
+$('#dsh').addEventListener('click',closeCase);
+
+/* marquee, log, bio */
+const mq=ST.map(s=>`<span>${esc(s)}</span>`).join('');$('#mq1').innerHTML=mq;$('#mq2').innerHTML=mq;
+$('#clients').innerHTML=CL.map(c=>`<li><div>${esc(c[0])}<small>${esc(c[1])}</small></div><span>${esc(c[2])}</span></li>`).join('');
+$('#skillgrid').innerHTML=SK.map(g=>`<div class="sg"><h3>${esc(g[0])}</h3><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const bio=$('#bio');bio.innerHTML=bio.textContent.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
+const ws=[...bio.querySelectorAll('.w')];
+function bioScroll(){const r=bio.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.88-r.top)/(r.height+innerHeight*.12)));const k=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<k))}
+if(!RM){addEventListener('scroll',bioScroll,{passive:true});bioScroll()}
+
+/* colour flow: page palette follows the section in the middle of the screen */
+const tn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.classList.toggle('light',e.target.dataset.tone==='light')}),{rootMargin:'-48% 0px -48% 0px'});
+document.querySelectorAll('[data-tone]').forEach(el=>tn.observe(el));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&!a.target){a.target='_blank';a.rel='noopener'}},true);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('row')?(i%6)*60:0)+'ms';io.observe(el)});
+
+/* terminal */
+const tm=$('#tm'),to=$('#to'),ti=$('#ti');let greeted=false;
+function ln(h,c=''){const p=document.createElement('p');p.className=c;p.innerHTML=h;to.appendChild(p);to.scrollTop=to.scrollHeight}
+function openT(){tm.classList.add('on');tm.setAttribute('aria-hidden','false');ti.focus();if(!greeted){greeted=true;ln('Redox shell v1.0. You found the hidden terminal.','m');ln('Type <span class="a">help</span> to look around.','m')}}
+function closeT(){tm.classList.remove('on');tm.setAttribute('aria-hidden','true')}
+const CMD={
+ help:()=>[['whoami','who I am'],['work','list projects'],['open <name>','open a case study'],['stack','tools I use'],['contact','reach me'],['hire','you know you want to'],['flow','stir the field'],['clear','clear screen']].forEach(([a,b])=>ln(`<span class="a">${esc(a.padEnd(13))}</span><span class="m">${b}</span>`)),
+ whoami:()=>ln('Redox: full-stack developer. Builds web apps, websites, bots and automation, and runs the servers too. Open to remote roles worldwide.'),
+ work:()=>P.forEach(p=>ln(`<span class="a">${p.id.padEnd(13)}</span><span class="m">${esc(p.d)}</span>`)),
+ ls:()=>CMD.work(),
+ stack:()=>ln(ST.join(' · '),'m'),
+ contact:()=>{ln('telegram  <a href="https://t.me/amredox">@amredox</a>');ln('x         <a href="https://x.com/amredox">@amredox</a>');ln('github    <a href="https://github.com/Redoxwork">Redoxwork</a>')},
+ hire:()=>{ln('running checks…','m');setTimeout(()=>{ln('✓ ships to production');ln('✓ owns the deploy');ln('✓ replies fast');ln('→ <a href="https://t.me/amredox">message @amredox</a>','a')},450)},
+ sudo:a=>a.join(' ')==='hire redox'?CMD.hire():ln('permission denied. try: sudo hire redox','m'),
+ open:a=>{const i=P.findIndex(p=>p.id===String(a[0]||'').toLowerCase());if(i<0)ln('usage: open '+P.map(p=>p.id).join(' | '),'m');else{closeT();openCase(i)}},
+ flow:()=>{closeT();scrollTo({top:0,behavior:'smooth'});px=W/2;py=H/2;let a=0;const iv=setInterval(()=>{a+=.12;px=W/2+Math.cos(a)*W*.3;py=H/2+Math.sin(a*1.3)*H*.25;if(a>9){clearInterval(iv);px=py=-1e4}},16)},
+ clear:()=>{to.innerHTML=''},
+ exit:()=>closeT()
+};
+$('#tf').addEventListener('submit',e=>{e.preventDefault();const v=ti.value.trim();ti.value='';if(!v)return;ln(`<span class="a">→</span> ${esc(v)}`);const[c,...a]=v.split(/\s+/);(CMD[c.toLowerCase()]||(()=>ln(`command not found: ${esc(c)}`,'m')))(a)});
+$('#topen').addEventListener('click',()=>tm.classList.contains('on')?closeT():openT());
+$('#tclose').addEventListener('click',closeT);
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(dr.classList.contains('on'))closeCase();else closeT()}
+ if((e.key==='~'||e.key==='`')&&document.activeElement!==ti){e.preventDefault();openT()}});
+
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('@amredox');b.lastChild.textContent='Copied ✓'}catch{b.lastChild.textContent='@amredox'}setTimeout(()=>b.lastChild.textContent='Copy @amredox',1600)});
+}
+</script>
+</body>
+</html>
