@@ -223,6 +223,7 @@ body.light .ag path{fill:#121210;stroke:#efeee9}body.light .ag.a path{fill:var(-
 .sw i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:swp 1.4s infinite}
 @keyframes swp{50%{opacity:.25}}
 .sw.off i{animation:none;background:#55524b}
+.sw{transition:opacity .35s,transform .35s var(--e)}.sw.away{opacity:0;transform:translateY(12px);pointer-events:none}
 .meta,.tag p,.scroll-hint{transition:opacity .6s var(--e),transform .6s var(--e)}
 .pend{opacity:0!important;transform:translateY(10px)}
 @media(max-width:600px){.sw{left:10px;bottom:10px;font-size:11px;padding:7px 11px}}
@@ -471,7 +472,7 @@ function finishIntro(){if(introDone)return;introDone=true;document.body.classLis
 const LT=[...document.querySelectorAll('.name .ltr')];
 const NAMES=['layout','type','grid','motion','qa','deploy','copy','a11y','perf','seo','test','build','lint','cache','route','sync'];
 function makeCrew(inHero){const W=innerWidth,H=innerHeight,N=MOB?8:16,hr=rect($('.hero'));
- return NAMES.slice(0,N).map((n,i)=>{const a=mk(n,false),s=i%4;if(i>=(MOB?4:6))a.el.classList.add('bare');a.f=i<(MOB?1:3);
+ return NAMES.slice(0,N).map((n,i)=>{const a=mk(n,false),s=i%4;if(i>=(MOB?4:6))a.el.classList.add('bare');a.f=false;
   if(inHero){a.x=hr.x+hr.w*(.08+Math.random()*.84);a.y=hr.y+hr.h*(.15+Math.random()*.75)}
   else{a.x=s===0?-40:s===1?W+40:Math.random()*W;a.y=s===2?-40:s===3?H+40:Math.random()*H}
   return a})}
@@ -517,6 +518,7 @@ async function intro(){
  const q=boxAt(rs.x-4,rs.y-4,'qa ✓ pass');q.style.width=rs.w+8+'px';q.style.height=rs.h+8+'px';press(qa);setTimeout(()=>fade(q),700);
  await wait(400);finishIntro()}
 ['pointerdown','wheel','keydown','touchmove'].forEach(ev=>addEventListener(ev,()=>finishIntro(),{once:true,passive:true}));
+addEventListener('scroll',()=>{if(scrollY>innerHeight*.4)finishIntro()},{passive:true});
 
 /* roaming: remaining agents keep checking whatever is on screen */
 const TGT='.mo b,.row .rt,.sg li,h2,.si,.cols li,.shead p,.tag p,.meta>div,.say';
@@ -534,7 +536,7 @@ async function roamHero(a){if(!SW.list.includes(a))return;
  else if(k<.55){x=H.x+H.w*(.05+Math.random()*.9);y=H.y+H.h*(.08+Math.random()*.84);act='ping'}
  else{const c=[...document.querySelectorAll(TGTH)];el=c[Math.random()*c.length|0];r=rect(el);
   if(k<.85){x=r.x+r.w*(.2+Math.random()*.7);y=r.y+r.h*(.3+Math.random()*.7);act='box'}else{x=r.x;y=r.y+r.h+4;act='line'}}
- x=Math.max(H.x+8,Math.min(H.x+H.w-30,x));y=Math.max(H.y+70,Math.min(H.y+H.h-20,y));
+ x=Math.max(H.x+8,Math.min(H.x+H.w-30,x));y=Math.max(H.y+70,Math.min(H.y+H.h-110,y));
  await go(a,x,y,800+Math.random()*800);
  if(!SW.list.includes(a))return;if(held(a)){sched(a,0);return}
  if(act==='ping'&&Math.random()<.5)press(a);
@@ -575,10 +577,6 @@ function burst(){if(!SW.on)return;const n=MOB?10:18,cx=scrollX+innerWidth/2,cy=s
 let G=null,gTok=0,gIv=null;const lastRun={};
 const GUIDE={
  hero:[['.scroll-hint','Start here: scroll down to see what I build.'],['#topen','Psst: press ~ to open my terminal.','desk']],
- work:[['.row','Tap any project to open the full case study.'],['.mo b','Newest work first, running back to December 2025.']],
- about:[['.big-p','The short version of who I am and how I work.']],
- skills:[['.sg','The tools I build and ship with, front to back.']],
- contact:[['.si','Telegram is the fastest way to reach me.'],['#dc','Tap here to copy my Discord name.']]
 };
 const gb=document.createElement('div');gb.className='gb';gb.innerHTML='<i>guide</i><p></p>';layer.appendChild(gb);
 function hush(){gb.classList.remove('on');clearInterval(gIv);if(G)G.el.classList.remove('talk')}
@@ -589,24 +587,25 @@ function say(t,x,y){const p=gb.querySelector('p');clearInterval(gIv);p.textConte
  gb.style.left=bx+'px';gb.style.top=by+'px';p.textContent='';gb.classList.add('on');
  let i=0;gIv=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(gIv)},16)}
 const inView=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.bottom<=innerHeight};
-function park(){if(!G)return;go(G,scrollX+innerWidth-(MOB?64:120),scrollY+innerHeight-(MOB?150:130),900)}
-function spawnGuide(){G=mk('guide',true);G.x=scrollX+innerWidth+40;G.y=scrollY+innerHeight*.6;setTimeout(()=>guideSection(curSec,true),500)}
+function park(){if(!G)return;const H=rect($('.hero'));go(G,H.x+H.w-(MOB?70:130),H.y+H.h-(MOB?170:150),900)}
+function spawnGuide(){const H=rect($('.hero'));G=mk('guide',true);G.x=H.x+H.w+40;G.y=H.y+H.h*.6;if($('.hero').getBoundingClientRect().bottom<innerHeight*.6){park();return}setTimeout(()=>guideSection(curSec,true),500)}
 async function guideSection(id,force){if(!G||SW.paused||!introDone)return;
  const steps=(GUIDE[id]||[]).filter(s=>!(s[2]==='desk'&&MOB));if(!steps.length)return;
  const now=Date.now();if(!force&&lastRun[id]&&now-lastRun[id]<25000)return;lastRun[id]=now;
  const tok=++gTok;hush();
  for(const [sel,txt] of steps){const el=[...document.querySelectorAll(sel)].find(inView);if(!el)continue;
   const r=rect(el),px=r.x+Math.min(r.w*.5,220),py=r.y+r.h*.7;
-  await go(G,px,py,850);if(tok!==gTok||SW.paused)return;
+  await go(G,px,py,850);if(tok!==gTok||SW.paused)return;if(!inView(el)||$('.hero').getBoundingClientRect().bottom<innerHeight*.6){hush();park();return}
   press(G);G.el.classList.add('talk');say(txt,px,py);status('guide: '+(id==='hero'?'welcome':'showing '+id));
   await wait(Math.max(2600,txt.length*55));if(tok!==gTok)return}
  hush();park()}
 let curSec='hero';
 const gObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){curSec=e.target.id||'hero';if(G)guideSection(curSec)}}),{rootMargin:'-42% 0px -42% 0px'});
 ['.hero','#work','#about','#skills','#contact'].forEach(q=>{const el=$(q);if(el)gObs.observe(el)});
-let gScroll;addEventListener('scroll',()=>{hush();clearTimeout(gScroll);gScroll=setTimeout(()=>{if(G&&!G.tw)park();rush()},250)},{passive:true});
+let gScroll;addEventListener('scroll',()=>{hush();clearTimeout(gScroll);gScroll=setTimeout(()=>{if(G&&(!G.tw||$('.hero').getBoundingClientRect().bottom<innerHeight*.6))park();rush()},250)},{passive:true});
 addEventListener('pointerdown',e=>{if(!e.target.closest('.sw'))hush()},{passive:true});
 sb.addEventListener('click',()=>{SW.paused=!SW.paused;sb.classList.toggle('off',SW.paused);SW.list.forEach(a=>a.el.classList.toggle('hid',SW.paused));if(SW.paused)hush();sb.lastChild.textContent=SW.paused?'agents paused · tap to resume':SW.list.length+' agents · back to work'});
+new IntersectionObserver(es=>sb.classList.toggle('away',es[0].intersectionRatio<.3),{threshold:[0,.3,.6]}).observe($('.hero'));
 if(SW.on){requestAnimationFrame(tick);requestAnimationFrame(()=>intro())}else{document.body.classList.add('ready');LT.forEach(l=>l.classList.add('in'))}
 }
 </script>
