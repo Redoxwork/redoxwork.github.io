@@ -84,17 +84,32 @@ h2{font:600 clamp(40px,6vw,84px)/.95 var(--sans);letter-spacing:-.05em;margin:0;
 .shead p{margin:0;color:var(--mut);max-width:46ch;justify-self:end}
 /* project index */
 .mo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:clamp(72px,8vw,112px) 0 16px;border-bottom:1px solid var(--line);color:var(--mut)}.mo:first-child{padding-top:0}.mo b em{font-style:normal;color:var(--acc)}.mo b{font:600 clamp(18px,1.6vw,22px)/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,2fr) 40px;gap:20px;align-items:center;padding:clamp(22px,2.6vw,34px) 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left;font:inherit}
+.row{position:relative;border-bottom:1px solid var(--line)}
+.rb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,2fr) 40px;gap:20px;align-items:center;padding:clamp(22px,2.6vw,34px) 0;cursor:pointer;width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit;transform-origin:50% 100%;will-change:transform}
 .row .rt{display:block;font:600 clamp(30px,4.4vw,60px)/1 var(--sans);letter-spacing:-.045em;margin:0;transition:transform .5s var(--e),color .3s}
 .row .d{color:var(--mut);font-size:16px}
 .row .k{color:var(--mut);text-align:right}
 .row .ar{font:22px var(--mono);transition:transform .4s var(--e);justify-self:end}
 .row::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
-.row:hover::before,.row:focus-visible::before{transform:scaleX(1)}
-.row:hover .rt,.row:focus-visible .rt{transform:translateX(14px)}
-.row:hover .ar,.row:focus-visible .ar{transform:rotate(-45deg);color:var(--acc)}
-.row:focus-visible{outline:none}
+.row:hover::before,.row:focus-within::before{transform:scaleX(1)}
+.row:hover .rt,.rb:focus-visible .rt{transform:translateX(14px)}
+.row:hover .ar,.rb:focus-visible .ar{transform:rotate(-45deg);color:var(--acc)}
+.rb:focus-visible{outline:none}
 .row .inl{display:none}
+/* flip card (phones) */
+.fc{perspective:1400px;cursor:pointer;transform-origin:50% 100%;will-change:transform}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fc.on .fi{transform:rotateY(180deg)}
+.ff,.fbk{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:10px}
+.fbk{transform:rotateY(180deg);background:#1b1a17;border:1px solid #33312c;color:#efeee9;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.fbk b{font:500 11px var(--mono);color:var(--acc)}
+.fbk p{margin:0;font-size:14px;line-height:1.4;color:#efeee9}
+.fbk ul{margin:2px 0 0;padding-left:16px;font-size:13px;line-height:1.4;color:#c9c7c0}.fbk li{margin:0 0 3px}
+.fbt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.fh,.fbt button{font:500 12px var(--mono);border-radius:99px;min-height:34px;padding:0 12px;cursor:pointer}
+.fh{position:absolute;right:10px;bottom:10px;background:rgba(13,13,12,.72);color:#efeee9;border:1px solid #3a3833;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fbt .cs{background:var(--acc);color:#000;border:0}
+@media(max-width:380px){.fbk{padding:13px 13px 12px}.fbk li:nth-child(2){display:none}}.fbt .fx{background:none;color:#efeee9;border:1px solid #3a3833}
 .peek{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10.5;z-index:30;pointer-events:none;border-radius:10px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .35s var(--e)}
 .peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 /* drawn mini-interfaces */
@@ -168,7 +183,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .pn.lt{background:#f5f4ef}.pn .cl{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:inherit;color:var(--ink);font:18px var(--mono);cursor:pointer}
 .pn h3{font:600 clamp(44px,7vw,72px)/.95 var(--sans);letter-spacing:-.05em;margin:28px 0 16px}
 .pn .lede{font-size:20px;line-height:1.4;margin:0 0 28px}
-.pn .shot{aspect-ratio:16/10;margin-bottom:34px}.pn .shot .art{justify-content:center;gap:12px;padding:26px;font-size:13px}.pn .shot .pod{height:96px}
+.pn .shot{aspect-ratio:16/10;margin-bottom:34px;transform-origin:50% 50%}
+.dr.on .pn .shot{animation:shotin .9s cubic-bezier(.2,.8,.2,1) .12s both}
+@keyframes shotin{from{transform:perspective(1200px) rotateY(-75deg) translateX(-30px);opacity:0}}.pn .shot .art{justify-content:center;gap:12px;padding:26px;font-size:13px}.pn .shot .pod{height:96px}
 .pn dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px 20px;margin:0 0 34px;border-top:1px solid var(--line);padding-top:24px}
 .pn dt{font:500 13px var(--mono);color:var(--mut);padding-top:3px}
 .pn dd{margin:0}
@@ -193,7 +210,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--e),transform 1s var(--e)}
 .rv.on{opacity:1;transform:none}
-@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr) 30px;gap:10px 12px}.row .d{grid-column:1}.row .k{display:none}.row .ar{grid-row:1;grid-column:2}.row .inl{display:block;grid-column:1/-1;aspect-ratio:16/9;margin-top:10px}.peek{display:none}.shead,.about{grid-template-columns:minmax(0,1fr)}.shead p{justify-self:start}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.rb{grid-template-columns:minmax(0,1fr) 30px;gap:10px 12px}.row .d{grid-column:1}.row .k{display:none}.row .ar{grid-row:1;grid-column:2}.row .inl{display:block;aspect-ratio:4/3;margin:0 0 clamp(22px,2.6vw,34px)}.peek{display:none}.shead,.about{grid-template-columns:minmax(0,1fr)}.shead p{justify-self:start}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header{mix-blend-mode:normal;color:var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav .hide{display:none}.cols{grid-template-columns:minmax(0,1fr)}.pn dl{grid-template-columns:minmax(0,1fr);gap:6px}.pn dd{margin-bottom:14px}.name{font-size:clamp(84px,27vw,200px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.name span,.name .ltr{opacity:1;transform:none}.big-p .w{color:var(--ink)}}
 
@@ -374,15 +391,22 @@ setInterval(()=>{ri=(ri+1)%RT.length;scr($('#rot'),RT[ri])},2800);
 
 /* rows */
 const MO=[...new Set(P.map(p=>p.m))],MT={'December 2025':'X tools'};
-$('#rows').innerHTML=MO.map(m=>{const g=P.map((p,i)=>[p,i]).filter(x=>x[0].m===m);return `<div class="mo mono"><b>${esc(m)}${MT[m]?` <em>· ${esc(MT[m])}</em>`:''}</b><span>${g.length} ${g.length>1?'projects':'project'}</span></div>`+g.map(([p,i])=>`<button class="row rv" data-i="${i}"><span class="rt">${esc(p.name)}</span><span class="d">${esc(p.d)}</span><span class="k mono">${esc(p.k)}</span><span class="ar" aria-hidden="true">→</span><span class="inl">${ART[p.art]}</span></button>`).join('')}).join('');
+$('#rows').innerHTML=MO.map(m=>{const g=P.map((p,i)=>[p,i]).filter(x=>x[0].m===m);return `<div class="mo mono"><b>${esc(m)}${MT[m]?` <em>· ${esc(MT[m])}</em>`:''}</b><span>${g.length} ${g.length>1?'projects':'project'}</span></div>`+g.map(([p,i])=>`<div class="row rv" data-i="${i}"><button class="rb"><span class="rt">${esc(p.name)}</span><span class="d">${esc(p.d)}</span><span class="k mono">${esc(p.k)}</span><span class="ar" aria-hidden="true">→</span></button><div class="inl fc"><div class="fi"><div class="ff">${ART[p.art]}<button class="fh" type="button" aria-label="Flip the ${esc(p.name)} card">Tap to flip ↻</button></div><div class="fbk" inert><b>The problem</b><p>${esc(p.lede.split(/(?<=\.)\s/)[0])}</p><ul>${p.build.slice(0,2).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="fbt"><button class="fx" type="button">↻ Back</button><button class="cs" type="button">Case study →</button></div></div></div></div></div>`).join('')}).join('');
 const pk=$('#peek');let tx=0,ty=0,cxp=0,cyp=0,px0=0;
 document.querySelectorAll('.row').forEach(r=>{
  r.addEventListener('pointerenter',()=>{if(!FINE)return;const b=r.getBoundingClientRect();px0=b.left+b.width*.6;pk.innerHTML=ART[P[+r.dataset.i].art];pk.classList.add('on')});
  r.addEventListener('pointerleave',()=>pk.classList.remove('on'));
- r.addEventListener('click',()=>openCase(+r.dataset.i))});
+ r.querySelector('.rb').addEventListener('click',()=>openCase(+r.dataset.i));
+ const fc=r.querySelector('.fc'),flip=on=>{fc.classList.toggle('on',on);fc.querySelector('.fbk').inert=!on;fc.querySelector('.ff').inert=on};
+ fc.addEventListener('click',e=>{if(e.target.closest('.cs')){openCase(+r.dataset.i);return}flip(!fc.classList.contains('on'))})});
 addEventListener('pointermove',e=>{tx=px0+(e.clientX-px0)*.12;ty=e.clientY},{passive:true});
-(function pf(){requestAnimationFrame(pf);cxp+=(tx-cxp)*.14;cyp+=(ty-cyp)*.14;pk.style.left=Math.min(cxp,innerWidth-180)+'px';pk.style.top=cyp+'px'})();
+let pkr=0,pks=.85;(function pf(){requestAnimationFrame(pf);const vx=tx-cxp,vy=ty-cyp;cxp+=vx*.14;cyp+=vy*.14;pk.style.left=Math.min(cxp,innerWidth-180)+'px';pk.style.top=cyp+'px';
+ if(!RM){pkr+=(Math.max(-9,Math.min(9,vx*.08+vy*.03))-pkr)*.12;pks+=((pk.classList.contains('on')?1:.85)-pks)*.18;pk.style.transform=`translate(-50%,-50%) translateY(${((1-pks)*40).toFixed(1)}px) rotate(${(pkr-1.2).toFixed(2)}deg) scale(${pks.toFixed(3)})`}})();
 
+/* scroll: projects tip up into place as they come into view */
+if(!RM){const tilt=()=>{const vh=innerHeight;document.querySelectorAll('#rows .row').forEach(r=>{const t=innerWidth<=900?r.querySelector('.fc'):r.querySelector('.rb'),b=r.getBoundingClientRect();if(b.bottom<-50||b.top>vh+50)return;
+ const p=Math.max(0,Math.min(1,(vh-b.top)/(vh*.55))),a=(1-p)*(innerWidth<=900?24:10);t.style.transform=a>.05?`perspective(1100px) rotateX(${a.toFixed(2)}deg) translateY(${((1-p)*26).toFixed(1)}px)`:''});};
+ let tq=0;addEventListener('scroll',()=>{if(!tq)tq=requestAnimationFrame(()=>{tq=0;tilt()})},{passive:true});addEventListener('resize',tilt);tilt()}
 /* case drawer */
 const dr=$('#dr');let back=null;
 function openCase(i){const p=P[i];back=document.activeElement;pk.classList.remove('on');
