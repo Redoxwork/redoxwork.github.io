@@ -443,7 +443,7 @@ const SW={on:!RM,list:[],paused:false,mx:-1e4,my:-1e4};
 const AGP='<svg viewBox="0 0 20 20"><path d="M3 2l13.5 7.8-5.8 1.4 3.3 6.4-2.5 1.3-3.3-6.4L3 16.4z"/></svg>';
 const layer=document.createElement('div');layer.className='swl';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
 const sb=document.createElement('button');sb.className='sw';sb.setAttribute('aria-label','Pause or resume the page agents');sb.innerHTML='<i></i><span>agents · starting</span>';
-if(SW.on)document.body.appendChild(sb);
+
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function mk(name,acc){const el=document.createElement('div');el.className='ag'+(acc?' a':'');el.innerHTML=AGP+'<b></b>';el.querySelector('b').textContent=name;layer.appendChild(el);const a={el,name,x:-99,y:-99,ox:0,oy:0,tw:null,box:null};SW.list.push(a);return a}
 function drop(a){a.el.remove();const i=SW.list.indexOf(a);if(i>-1)SW.list.splice(i,1)}
