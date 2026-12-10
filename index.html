@@ -64,6 +64,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:40;mix-blend-mode:difference;
 .name{font:600 clamp(96px,23vw,360px)/.8 var(--sans);letter-spacing:-.075em;margin:0 0 0 -.04em;white-space:nowrap}
 .name span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--e)}
 .ready .name span{transform:none}
+.name .mask,.name .mask>span{transform:none!important;transition:none!important}
+.name .ltr{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .75s var(--e)}
+.name .ltr.in{transform:none}
 .mask{overflow:hidden;display:block;padding-bottom:.04em}
 .tag{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:18px}
 .tag p{margin:0;font:500 clamp(20px,2.2vw,28px)/1.25 var(--sans);letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
@@ -192,7 +195,44 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'
 .rv.on{opacity:1;transform:none}
 @media(max-width:900px){.row{grid-template-columns:minmax(0,1fr) 30px;gap:10px 12px}.row .d{grid-column:1}.row .k{display:none}.row .ar{grid-row:1;grid-column:2}.row .inl{display:block;grid-column:1/-1;aspect-ratio:16/9;margin-top:10px}.peek{display:none}.shead,.about{grid-template-columns:minmax(0,1fr)}.shead p{justify-self:start}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header{mix-blend-mode:normal;color:var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav .hide{display:none}.cols{grid-template-columns:minmax(0,1fr)}.pn dl{grid-template-columns:minmax(0,1fr);gap:6px}.pn dd{margin-bottom:14px}.name{font-size:clamp(84px,27vw,200px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.name span{opacity:1;transform:none}.big-p .w{color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.name span,.name .ltr{opacity:1;transform:none}.big-p .w{color:var(--ink)}}
+
+/* agent swarm: small named cursors that lay out the hero, then keep checking the page */
+body{position:relative}.swl{position:absolute;inset:0;overflow:hidden;z-index:50;pointer-events:none;transition:opacity .3s}
+body:has(.dr.on) .swl{opacity:0}
+.ag{position:absolute;left:0;top:0;will-change:transform;transition:opacity .35s}
+.ag.hid{opacity:0}
+.ag svg{width:20px;height:20px;display:block;overflow:visible;transition:transform .14s;transform-origin:3px 2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ag path{fill:#efeee9;stroke:#0d0d0c;stroke-width:1.3;stroke-linejoin:round}
+.ag.a path{fill:var(--acc)}
+body.light .ag path{fill:#121210;stroke:#efeee9}body.light .ag.a path{fill:var(--acc);stroke:#121210}body.light .ag b{background:#121210;color:#efeee9}body.light .ag.a b{background:var(--acc);color:#000}
+.ag.dn svg{transform:scale(.78)}
+.ag.bare b{display:none}.ag.bare svg{width:16px;height:16px}
+.ag b{position:absolute;left:15px;top:18px;font:500 11px/1 var(--mono);background:#efeee9;color:#0d0d0c;padding:4px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ag.a b{background:var(--acc);color:#000}
+.bx{position:absolute;border:1px solid var(--acc);background:rgba(255,91,46,.05);transition:opacity .4s}
+.bx::before,.bx::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1px solid var(--acc)}
+.bx::before{left:-4px;top:-4px}.bx::after{right:-4px;bottom:-4px}
+.bx i{position:absolute;left:-1px;top:-22px;font:500 10.5px/1 var(--mono);font-style:normal;background:var(--acc);color:#000;padding:4px 6px;border-radius:3px 3px 3px 0;white-space:nowrap}
+.ul{position:absolute;height:2px;background:var(--acc);transform-origin:left;animation:ulin .6s var(--e);transition:opacity .4s}
+@keyframes ulin{from{transform:scaleX(0)}}
+.rp{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid var(--acc);border-radius:50%;animation:rp .5s ease-out forwards}
+@keyframes rp{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+.out{opacity:0!important}
+.sw{position:fixed;left:16px;bottom:16px;z-index:65;display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:99px;background:rgba(13,13,12,.82);color:#efeee9;border:1px solid #2a2926;font:500 12px var(--mono);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);min-height:36px}
+.sw i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:swp 1.4s infinite}
+@keyframes swp{50%{opacity:.25}}
+.sw.off i{animation:none;background:#55524b}
+.meta,.tag p,.scroll-hint{transition:opacity .6s var(--e),transform .6s var(--e)}
+.pend{opacity:0!important;transform:translateY(10px)}
+@media(max-width:600px){.sw{left:10px;bottom:10px;font-size:11px;padding:7px 11px}}
+.gb{position:absolute;left:0;top:0;width:max-content;max-width:min(270px,calc(100vw - 32px));background:#efeee9;color:#121210;border-radius:12px;padding:11px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(6px) scale(.97);transform-origin:top left;transition:opacity .3s,transform .4s var(--e)}
+.gb.on{opacity:1;transform:none}
+.ag.talk b{opacity:0}
+.gb i{display:block;font:500 11px/1 var(--mono);font-style:normal;color:var(--acc);margin-bottom:6px}
+.gb p{margin:0;font:500 15px/1.4 var(--sans);letter-spacing:-.01em;min-height:1.4em}
+body.light .gb{background:#121210;color:#efeee9}
+@media(prefers-reduced-motion:reduce){.swl,.sw{display:none}}
 </style>
 </head>
 <body>
@@ -211,7 +251,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'
       <div><span>Working</span>Remote, worldwide</div>
       <div><span>Status</span><i class="dot"></i>Open to work</div>
     </div>
-    <h1 class="name" aria-label="Redox"><span class="mask"><span>Redox</span></span></h1>
+    <h1 class="name" aria-label="Redox"><span class="mask"><span><i class="ltr">R</i><i class="ltr">e</i><i class="ltr">d</i><i class="ltr">o</i><i class="ltr">x</i></span></span></h1>
     <div class="tag">
       <p>I design and ship <em id="rot">web apps</em> that real people use, from first commit to live server.</p>
       <div class="scroll-hint mono mut"><i></i>Scroll</div>
@@ -322,7 +362,7 @@ function loop(){requestAnimationFrame(loop);if(!vis)return;frame((performance.no
 if(RM)frame(0);else loop();
 
 /* intro */
-requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),120));
+
 
 
 /* scramble word */
@@ -373,7 +413,8 @@ function ln(h,c=''){const p=document.createElement('p');p.className=c;p.innerHTM
 function openT(){tm.classList.add('on');tm.setAttribute('aria-hidden','false');ti.focus();if(!greeted){greeted=true;ln('Redox shell v1.0. You found the hidden terminal.','m');ln('Type <span class="a">help</span> to look around.','m')}}
 function closeT(){tm.classList.remove('on');tm.setAttribute('aria-hidden','true')}
 const CMD={
- help:()=>[['whoami','who I am'],['work','list projects'],['open <name>','open a case study'],['stack','tools I use'],['contact','reach me'],['hire','you know you want to'],['flow','stir the field'],['clear','clear screen']].forEach(([a,b])=>ln(`<span class="a">${esc(a.padEnd(13))}</span><span class="m">${b}</span>`)),
+ help:()=>[['whoami','who I am'],['work','list projects'],['open <name>','open a case study'],['stack','tools I use'],['contact','reach me'],['hire','you know you want to'],['flow','stir the field'],['swarm','send in the agents'],['clear','clear screen']].forEach(([a,b])=>ln(`<span class="a">${esc(a.padEnd(13))}</span><span class="m">${b}</span>`)),
+ swarm:()=>{closeT();burst()},
  whoami:()=>ln('Redox: full-stack developer. Builds web apps, websites, bots and automation, and runs the servers too. Open to remote roles worldwide.'),
  work:()=>P.forEach(p=>ln(`<span class="a">${p.id.padEnd(13)}</span><span class="m">${esc(p.d)}</span>`)),
  ls:()=>CMD.work(),
@@ -394,6 +435,179 @@ addEventListener('keydown',e=>{
  if((e.key==='~'||e.key==='`')&&document.activeElement!==ti){e.preventDefault();openT()}});
 
 $('#dc').addEventListener('click',async()=>{const t=$('#toast');try{await navigator.clipboard.writeText('Amredox');t.textContent='Discord username Amredox copied ✓'}catch{t.textContent='Discord: Amredox'}clearTimeout(window._tt);window._tt=setTimeout(()=>t.textContent='',3000)});
+
+/* ---------- agent swarm ---------- */
+const MOB=!FINE||innerWidth<700;
+const SW={on:!RM,list:[],paused:false,mx:-1e4,my:-1e4};
+const AGP='<svg viewBox="0 0 20 20"><path d="M3 2l13.5 7.8-5.8 1.4 3.3 6.4-2.5 1.3-3.3-6.4L3 16.4z"/></svg>';
+const layer=document.createElement('div');layer.className='swl';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+const sb=document.createElement('button');sb.className='sw';sb.setAttribute('aria-label','Pause or resume the page agents');sb.innerHTML='<i></i><span>agents · starting</span>';
+if(SW.on)document.body.appendChild(sb);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function mk(name,acc){const el=document.createElement('div');el.className='ag'+(acc?' a':'');el.innerHTML=AGP+'<b></b>';el.querySelector('b').textContent=name;layer.appendChild(el);const a={el,name,x:-99,y:-99,ox:0,oy:0,tw:null,box:null};SW.list.push(a);return a}
+function drop(a){a.el.remove();const i=SW.list.indexOf(a);if(i>-1)SW.list.splice(i,1)}
+function go(a,x,y,dur=900){return new Promise(r=>{const sx=a.x,sy=a.y,dx=x-sx,dy=y-sy,len=Math.hypot(dx,dy)||1,bend=(Math.random()-.5)*Math.min(170,len*.35);if(a.tw)a.tw.r();a.tw={sx,sy,x,y,cx:sx+dx/2-dy/len*bend,cy:sy+dy/2+dx/len*bend,t0:performance.now(),dur,r}})}
+function rect(el){const r=el.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}}
+function lab(el,r){return el.tagName.toLowerCase()+' · '+Math.round(r.w)+'×'+Math.round(r.h)}
+function boxAt(x,y,label){const b=document.createElement('div');b.className='bx';b.style.left=x+'px';b.style.top=y+'px';const i=document.createElement('i');i.textContent=label;b.appendChild(i);layer.appendChild(b);return b}
+function fade(e){if(!e)return;e.classList.add('out');setTimeout(()=>e.remove(),450)}
+function press(a){a.el.classList.add('dn');setTimeout(()=>a.el.classList.remove('dn'),150);const p=document.createElement('div');p.className='rp';p.style.left=a.x+'px';p.style.top=a.y+'px';layer.appendChild(p);setTimeout(()=>p.remove(),520)}
+async function drag(a,r,label,dur=650){await go(a,r.x,r.y,600);press(a);a.box={b:boxAt(r.x,r.y,label),x:r.x,y:r.y};await go(a,r.x+r.w,r.y+r.h,dur);const b=a.box&&a.box.b;a.box=null;return b}
+function status(t){if(!SW.paused)sb.lastChild.textContent=SW.list.length+' agents · '+t}
+function tick(n){requestAnimationFrame(tick);for(const a of SW.list){const w=a.tw;if(w){const p=Math.min(1,(n-w.t0)/w.dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,u=1-e;a.x=u*u*w.sx+2*u*e*w.cx+e*e*w.x;a.y=u*u*w.sy+2*u*e*w.cy+e*e*w.y;if(p>=1){a.tw=null;w.r()}}
+ if(a.box){a.box.b.style.width=Math.max(0,a.x-a.box.x)+'px';a.box.b.style.height=Math.max(0,a.y-a.box.y)+'px'}
+ if(FINE){const dx=a.x+a.ox-SW.mx,dy=a.y+a.oy-SW.my,d=Math.hypot(dx,dy);if(d<110&&d>0){const f=(110-d)/110*9;a.ox+=dx/d*f;a.oy+=dy/d*f}}
+ a.ox*=.9;a.oy*=.9;a.el.style.transform=`translate(${(a.x+a.ox).toFixed(1)}px,${(a.y+a.oy).toFixed(1)}px)`}}
+addEventListener('pointermove',e=>{SW.mx=e.pageX;SW.my=e.pageY},{passive:true});
+
+/* intro: agents lay out the hero */
+const meta=$('.meta'),tagP=$('.tag p'),hint=$('.scroll-hint'),nmMask=$('.name .mask'),nmSpan=$('.name .mask>span');
+let introDone=false;
+function finishIntro(){if(introDone)return;introDone=true;document.body.classList.add('ready');LT.forEach(l=>l.classList.add('in'));$('.name').style.transform='';nmSpan.style.letterSpacing='';
+ if(!SW.list.some(a=>a!==G))makeCrew(true);[meta,tagP,hint].forEach(e=>e.classList.remove('pend'));
+ layer.querySelectorAll('.bx').forEach(fade);SW.list.forEach(a=>a.box=null);
+ 
+ spawnGuide();status('watching the page');setTimeout(roamAll,900)}
+const LT=[...document.querySelectorAll('.name .ltr')];
+const NAMES=['layout','type','grid','motion','qa','deploy','copy','a11y','perf','seo','test','build','lint','cache','route','sync'];
+function makeCrew(inHero){const W=innerWidth,H=innerHeight,N=MOB?8:16,hr=rect($('.hero'));
+ return NAMES.slice(0,N).map((n,i)=>{const a=mk(n,false),s=i%4;if(i>=(MOB?4:6))a.el.classList.add('bare');a.f=i<(MOB?1:3);
+  if(inHero){a.x=hr.x+hr.w*(.08+Math.random()*.84);a.y=hr.y+hr.h*(.15+Math.random()*.75)}
+  else{a.x=s===0?-40:s===1?W+40:Math.random()*W;a.y=s===2?-40:s===3?H+40:Math.random()*H}
+  return a})}
+async function editName(a1,a2){const h1=$('.name'),sp=nmSpan,fs=parseFloat(getComputedStyle(h1).fontSize);
+ h1.style.transformOrigin='0% 100%';
+ const R0=()=>{const r1=rect(nmMask),r2=rect(sp);return{x:r2.x,y:r1.y,w:r2.w,h:r1.h}};
+ let r=R0();const b=boxAt(r.x,r.y,'h1 · '+Math.round(fs)+'px');b.style.width=r.w+'px';b.style.height=r.h+'px';const lb=b.querySelector('i');
+ await Promise.all([go(a1,r.x,r.y,420),go(a2,r.x+r.w,r.y+r.h,420)]);if(introDone){fade(b);return}
+ press(a1);press(a2);
+ const apply=v=>{const sc=1+.2*v;h1.style.transform='scale('+sc.toFixed(4)+')';sp.style.letterSpacing=(-.075+.06*v).toFixed(4)+'em';
+  const q=R0();b.style.left=q.x+'px';b.style.top=q.y+'px';b.style.width=q.w+'px';b.style.height=q.h+'px';
+  a1.x=q.x;a1.y=q.y;a2.x=q.x+q.w;a2.y=q.y+q.h;lb.textContent='h1 · '+Math.round(fs*sc)+'px'};
+ const anim=(f,t,d,ease)=>new Promise(res=>{const t0=performance.now();(function k(n){if(introDone){res();return}const p=Math.min(1,(n-t0)/d);apply(f+(t-f)*ease(p));p<1?requestAnimationFrame(k):res()})(t0)});
+ await anim(0,1,650,p=>1-Math.pow(1-p,3));if(introDone){fade(b);return}
+ status('h1: zooming to size');await wait(120);
+ await anim(1,0,850,p=>1+2.4*Math.pow(p-1,3)+1.4*Math.pow(p-1,2));
+ h1.style.transform='';sp.style.letterSpacing='';if(introDone){fade(b);return}
+ lb.textContent='h1 · '+Math.round(fs)+'px ✓ fits';press(a1);press(a2);setTimeout(()=>fade(b),650)}
+async function intro(){
+ if(scrollY>40){finishIntro();return}
+ [meta,tagP,hint].forEach(e=>e.classList.add('pend'));
+ const W=innerWidth,H=innerHeight,names=['layout','type','grid','motion','qa','deploy','copy','a11y','perf','seo','test','build','lint','cache','route','sync'],N=MOB?8:16;
+ const ags=makeCrew(false);
+ status('arriving');
+ await Promise.all(ags.map((a,i)=>wait(i*40).then(()=>go(a,W*(.15+Math.random()*.7),H*(.3+Math.random()*.45),700))));
+ if(introDone)return;
+ status('building the hero');
+ document.body.classList.add('ready');
+ const mr=rect(nmMask);
+ const builders=LT.map((l,i)=>ags[(i+2)%N]);
+ const metaJob=drag(ags[0],rect(meta),'grid · 4 col').then(b=>{if(introDone)return;press(ags[0]);meta.classList.remove('pend');fade(b)});
+ const letterJobs=LT.map((l,i)=>wait(i*130).then(async()=>{if(introDone)return;const lr=l.getBoundingClientRect(),r={x:lr.left+scrollX,y:mr.y,w:lr.width,h:mr.h};
+  const bx=await drag(builders[i],r,(MOB?l.textContent:l.textContent+' · '+Math.round(r.w)+'×'+Math.round(r.h)),420);if(introDone)return;press(builders[i]);l.classList.add('in');setTimeout(()=>fade(bx),250)}));
+ await Promise.all([metaJob,...letterJobs]);if(introDone)return;
+ status('editing the headline');
+ await editName(ags[2],ags[3]);if(introDone)return;
+ status('setting type');
+ const rt=rect(tagP),b3=await drag(ags[1],rt,lab(tagP,rt),500);if(introDone)return;
+ press(ags[1]);tagP.classList.remove('pend');hint.classList.remove('pend');fade(b3);
+ const qa=ags[4],st=meta.lastElementChild,rs=rect(st);
+ status('running checks');
+ await go(qa,rs.x+rs.w-6,rs.y+rs.h-2,480);if(introDone)return;
+ const q=boxAt(rs.x-4,rs.y-4,'qa ✓ pass');q.style.width=rs.w+8+'px';q.style.height=rs.h+8+'px';press(qa);setTimeout(()=>fade(q),700);
+ await wait(400);finishIntro()}
+['pointerdown','wheel','keydown','touchmove'].forEach(ev=>addEventListener(ev,()=>finishIntro(),{once:true,passive:true}));
+
+/* roaming: remaining agents keep checking whatever is on screen */
+const TGT='.mo b,.row .rt,.sg li,h2,.si,.cols li,.shead p,.tag p,.meta>div,.say';
+function onScreen(){return[...document.querySelectorAll(TGT)].filter(e=>{const r=e.getBoundingClientRect();return r.top>80&&r.bottom<innerHeight-70&&r.width>0&&r.left>=0&&r.right<=innerWidth})}
+const TGTH='.hero .meta>div,.hero .tag p,.hero .scroll-hint,.name .mask>span';
+const held=a=>a.hold>Date.now();
+let mouseT=0;addEventListener('pointermove',()=>{mouseT=Date.now()},{passive:true});
+function sched(a,ms){setTimeout(()=>roamHero(a),Math.max(ms,held(a)?a.hold-Date.now():0))}
+async function roamHero(a){if(!SW.list.includes(a))return;
+ const hr=$('.hero').getBoundingClientRect(),H=rect($('.hero'));
+ if(SW.paused||document.hidden||hr.bottom<0||held(a)){sched(a,1200);return}
+ const k=Math.random(),near=FINE&&Date.now()-mouseT<2500&&SW.my<H.y+H.h;
+ let x,y,act=null,el=null,r=null;
+ if(near&&k<.35){const t=Math.random()*6.28,d=130+Math.random()*80;x=SW.mx+Math.cos(t)*d;y=SW.my+Math.sin(t)*d}
+ else if(k<.55){x=H.x+H.w*(.05+Math.random()*.9);y=H.y+H.h*(.08+Math.random()*.84);act='ping'}
+ else{const c=[...document.querySelectorAll(TGTH)];el=c[Math.random()*c.length|0];r=rect(el);
+  if(k<.85){x=r.x+r.w*(.2+Math.random()*.7);y=r.y+r.h*(.3+Math.random()*.7);act='box'}else{x=r.x;y=r.y+r.h+4;act='line'}}
+ x=Math.max(H.x+8,Math.min(H.x+H.w-30,x));y=Math.max(H.y+70,Math.min(H.y+H.h-20,y));
+ await go(a,x,y,800+Math.random()*800);
+ if(!SW.list.includes(a))return;if(held(a)){sched(a,0);return}
+ if(act==='ping'&&Math.random()<.5)press(a);
+ if(act==='box'){press(a);if(Math.random()<.35){const b=boxAt(r.x-4,r.y-4,lab(el,r));b.style.width=r.w+8+'px';b.style.height=r.h+8+'px';setTimeout(()=>fade(b),900);status(a.name+': checking hero')}}
+ if(act==='line'){const w=Math.min(r.w,520),l=document.createElement('div');l.className='ul';l.style.left=r.x+'px';l.style.top=r.y+r.h+3+'px';l.style.width=w+'px';layer.appendChild(l);go(a,r.x+w,r.y+r.h+4,600);setTimeout(()=>fade(l),1100)}
+ sched(a,450+Math.random()*1200)}
+/* tap or click in the hero: the swarm takes it as a job */
+$('.hero').addEventListener('click',e=>{if(!introDone||SW.paused||e.target.closest('a,button'))return;
+ const crew=SW.list.filter(a=>a!==G&&!a.f).slice(0,MOB?6:10);if(!crew.length)return;
+ const cx=e.pageX,cy=e.pageY,w=MOB?120:170,h=MOB?78:104,x0=cx-w/2,y0=cy-h/2,until=Date.now()+2400;
+ crew.forEach(a=>a.hold=until);
+ status('new job · '+crew.length+' agents assigned');
+ const lead=crew[0];
+ crew.slice(1).forEach((a,i)=>{const t=i/(crew.length-1)*6.28;setTimeout(()=>go(a,cx+Math.cos(t)*(w*.75),cy+Math.sin(t)*(h*.85),520+Math.random()*200),i*25)});
+ go(lead,x0,y0,450).then(()=>{press(lead);lead.box={b:boxAt(x0,y0,'job · '+w+'×'+h),x:x0,y:y0};return go(lead,x0+w,y0+h,420)}).then(()=>{const b=lead.box&&lead.box.b;lead.box=null;press(lead);crew.forEach((a,i)=>setTimeout(()=>press(a),i*40));setTimeout(()=>{fade(b);status('job done ✓')},900)})});
+async function roam(a){if(!SW.list.includes(a))return;
+ if(SW.paused||document.hidden){setTimeout(()=>roam(a),900);return}
+ const c=onScreen();
+ if(!c.length){await go(a,scrollX+innerWidth*(.15+Math.random()*.7),scrollY+innerHeight*(.25+Math.random()*.5),1400);setTimeout(()=>roam(a),700);return}
+ const el=c[Math.random()*c.length|0],r=rect(el),k=Math.random(),sec=(el.closest('section')||{}).id||'hero';
+ if(k<.45){await go(a,r.x+r.w*(.3+Math.random()*.6),r.y+r.h,1200+Math.random()*700);if(!SW.list.includes(a))return;press(a);const b=boxAt(r.x-4,r.y-4,lab(el,r));b.style.width=r.w+8+'px';b.style.height=r.h+8+'px';status(a.name+': checking '+sec);setTimeout(()=>fade(b),1000)}
+ else if(k<.75){const w=Math.min(r.w,520);await go(a,r.x,r.y+r.h+4,1100+Math.random()*600);if(!SW.list.includes(a))return;const l=document.createElement('div');l.className='ul';l.style.left=r.x+'px';l.style.top=r.y+r.h+3+'px';l.style.width=w+'px';layer.appendChild(l);go(a,r.x+w,r.y+r.h+4,600);status(a.name+': aligning '+sec);setTimeout(()=>fade(l),1200)}
+ else{await go(a,r.x+r.w/2,r.y+r.h/2,1000+Math.random()*600);if(!SW.list.includes(a))return;press(a);status(a.name+': testing '+sec)}
+ setTimeout(()=>roam(a),900+Math.random()*1700)}
+function rush(){if(SW.paused||!introDone)return;const top=scrollY+60,bot=scrollY+innerHeight-80,c=onScreen();
+ SW.list.filter(a=>a!==G&&a.f).forEach((a,i)=>{if(a.y>top&&a.y<bot)return;let x,y;if(c.length){const r=rect(c[(i*7)%c.length]);x=r.x+Math.random()*r.w;y=r.y+r.h*(.4+Math.random()*.6)}else{x=scrollX+innerWidth*(.1+Math.random()*.8);y=scrollY+innerHeight*(.25+Math.random()*.5)}
+ setTimeout(()=>go(a,x,y,650+Math.random()*350),i*35)})}
+function roamAll(){SW.list.filter(a=>a!==G).forEach((a,i)=>setTimeout(()=>(a.f?roam:roamHero)(a),i*180))}
+
+/* terminal: swarm */
+function burst(){if(!SW.on)return;const n=MOB?10:18,cx=scrollX+innerWidth/2,cy=scrollY+innerHeight/2,tmp=[];
+ for(let i=0;i<n;i++){const a=mk('agent-'+String(i+1).padStart(2,'0'));a.x=cx+(Math.random()-.5)*innerWidth*1.4;a.y=cy+(Math.random()>.5?1:-1)*innerHeight;tmp.push(a);const t=i/n*Math.PI*2;setTimeout(()=>go(a,cx+Math.cos(t)*Math.min(220,innerWidth*.38),cy+Math.sin(t)*130,900),i*30)}
+ status('swarm deployed');
+ setTimeout(()=>tmp.forEach((a,i)=>setTimeout(()=>go(a,a.x+(Math.random()-.5)*1600,a.y-innerHeight,800).then(()=>{drop(a);status('back to work')}),i*25)),2800)}
+
+
+/* guide: one orange agent that stays with the visitor and explains each section */
+let G=null,gTok=0,gIv=null;const lastRun={};
+const GUIDE={
+ hero:[['.scroll-hint','Start here: scroll down to see what I build.'],['#topen','Psst: press ~ to open my terminal.','desk']],
+ work:[['.row','Tap any project to open the full case study.'],['.mo b','Newest work first, running back to December 2025.']],
+ about:[['.big-p','The short version of who I am and how I work.']],
+ skills:[['.sg','The tools I build and ship with, front to back.']],
+ contact:[['.si','Telegram is the fastest way to reach me.'],['#dc','Tap here to copy my Discord name.']]
+};
+const gb=document.createElement('div');gb.className='gb';gb.innerHTML='<i>guide</i><p></p>';layer.appendChild(gb);
+function hush(){gb.classList.remove('on');clearInterval(gIv);if(G)G.el.classList.remove('talk')}
+function say(t,x,y){const p=gb.querySelector('p');clearInterval(gIv);p.textContent=t;
+ const w=gb.offsetWidth,h=gb.offsetHeight;let bx=x+10,by=y+24;
+ bx=Math.min(bx,scrollX+innerWidth-w-14);bx=Math.max(bx,scrollX+14);
+ if(by+h>scrollY+innerHeight-70)by=y-h-18;
+ gb.style.left=bx+'px';gb.style.top=by+'px';p.textContent='';gb.classList.add('on');
+ let i=0;gIv=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(gIv)},16)}
+const inView=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.bottom<=innerHeight};
+function park(){if(!G)return;go(G,scrollX+innerWidth-(MOB?64:120),scrollY+innerHeight-(MOB?150:130),900)}
+function spawnGuide(){G=mk('guide',true);G.x=scrollX+innerWidth+40;G.y=scrollY+innerHeight*.6;setTimeout(()=>guideSection(curSec,true),500)}
+async function guideSection(id,force){if(!G||SW.paused||!introDone)return;
+ const steps=(GUIDE[id]||[]).filter(s=>!(s[2]==='desk'&&MOB));if(!steps.length)return;
+ const now=Date.now();if(!force&&lastRun[id]&&now-lastRun[id]<25000)return;lastRun[id]=now;
+ const tok=++gTok;hush();
+ for(const [sel,txt] of steps){const el=[...document.querySelectorAll(sel)].find(inView);if(!el)continue;
+  const r=rect(el),px=r.x+Math.min(r.w*.5,220),py=r.y+r.h*.7;
+  await go(G,px,py,850);if(tok!==gTok||SW.paused)return;
+  press(G);G.el.classList.add('talk');say(txt,px,py);status('guide: '+(id==='hero'?'welcome':'showing '+id));
+  await wait(Math.max(2600,txt.length*55));if(tok!==gTok)return}
+ hush();park()}
+let curSec='hero';
+const gObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){curSec=e.target.id||'hero';if(G)guideSection(curSec)}}),{rootMargin:'-42% 0px -42% 0px'});
+['.hero','#work','#about','#skills','#contact'].forEach(q=>{const el=$(q);if(el)gObs.observe(el)});
+let gScroll;addEventListener('scroll',()=>{hush();clearTimeout(gScroll);gScroll=setTimeout(()=>{if(G&&!G.tw)park();rush()},250)},{passive:true});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.sw'))hush()},{passive:true});
+sb.addEventListener('click',()=>{SW.paused=!SW.paused;sb.classList.toggle('off',SW.paused);SW.list.forEach(a=>a.el.classList.toggle('hid',SW.paused));if(SW.paused)hush();sb.lastChild.textContent=SW.paused?'agents paused · tap to resume':SW.list.length+' agents · back to work'});
+if(SW.on){requestAnimationFrame(tick);requestAnimationFrame(()=>intro())}else{document.body.classList.add('ready');LT.forEach(l=>l.classList.add('in'))}
 }
 </script>
 </body>
